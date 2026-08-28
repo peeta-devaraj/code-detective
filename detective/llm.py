@@ -137,13 +137,14 @@ def call_llm(system_prompt: str, user_prompt: str) -> LLMCallResult:
                     last_error = f"transport failure, falling back to hosted: {exc}"
                     continue
                 latency_ms = int((time.perf_counter() - start) * 1000)
+                code = "TIMEOUT" if isinstance(exc, requests.Timeout) else "MODEL_UNAVAILABLE"
                 return LLMCallResult(
                     output=None,
                     raw_text=None,
                     backend=backend,
                     attempts=attempts,
                     latency_ms=latency_ms,
-                    error={"code": "MODEL_UNAVAILABLE", "message": str(exc)},
+                    error={"code": code, "message": str(exc)},
                 )
     except Exception as exc:  # defensive: never silently fabricate a result
         latency_ms = int((time.perf_counter() - start) * 1000)
