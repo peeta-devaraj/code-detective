@@ -1,0 +1,82 @@
+[
+  {
+    "rule_id": "R1",
+    "title": "Lines stay under 100 characters and unused locals are removed",
+    "tags": ["line-length", "unused", "style", "always-consider"],
+    "linter_codes": ["E501", "F841"],
+    "text": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed.",
+    "rationale": "Long lines and dead locals are cheap to introduce during a quick edit and make the next diff harder to review; unused locals often mean a return value was silently dropped.",
+    "example_bad": "result = compute_total(cart)\nreturn True",
+    "example_good": "compute_total(cart)\nreturn True"
+  },
+  {
+    "rule_id": "R2",
+    "title": "Public functions validate argument types or ranges before use",
+    "tags": ["validation", "arguments", "always-consider"],
+    "linter_codes": [],
+    "text": "Public functions must validate that their arguments are the expected type or within the expected range before using them.",
+    "rationale": "Unvalidated arguments turn a caller mistake into a confusing exception deep inside the function instead of a clear error at the boundary.",
+    "example_bad": "def apply_discount(price, percent):\n    return price - (price * percent / 100)",
+    "example_good": "def apply_discount(price, percent):\n    if not (0 <= percent <= 100):\n        raise ValueError('percent must be between 0 and 100')\n    return price - (price * percent / 100)"
+  },
+  {
+    "rule_id": "R3",
+    "title": "Check existence before mutating shared state",
+    "tags": ["mutates-shared-state", "delete", "existence-check", "keyerror"],
+    "linter_codes": [],
+    "text": "Any function that modifies shared state must check key existence before acting on it.",
+    "rationale": "Callers pass unvalidated keys. A missing check turns a user error into a 500.",
+    "example_bad": "del cart[key]",
+    "example_good": "if key not in cart:\n    return False\ndel cart[key]"
+  },
+  {
+    "rule_id": "R4",
+    "title": "Catch specific exceptions, never bare except",
+    "tags": ["exceptions", "error-handling", "bare-except"],
+    "linter_codes": ["E722", "B110"],
+    "text": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed.",
+    "rationale": "A bare except swallows KeyboardInterrupt, SystemExit, and genuine bugs alongside the error you meant to handle, and hides the real failure from logs.",
+    "example_bad": "try:\n    cart[key]\nexcept:\n    return None",
+    "example_good": "try:\n    cart[key]\nexcept KeyError:\n    return None"
+  },
+  {
+    "rule_id": "R5",
+    "title": "No mutable default arguments",
+    "tags": ["defaults", "arguments", "mutable"],
+    "linter_codes": ["B006"],
+    "text": "Function parameters must not use a mutable object (list, dict, set) as a default value.",
+    "rationale": "A mutable default is created once at function definition time and shared across every call that does not pass its own value, causing state to leak between unrelated calls.",
+    "example_bad": "def add_item(cart, item, tags=[]):\n    tags.append(item)\n    return tags",
+    "example_good": "def add_item(cart, item, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(item)\n    return tags"
+  },
+  {
+    "rule_id": "R6",
+    "title": "Loops over sequences use bounds derived from the sequence, not literals",
+    "tags": ["off-by-one", "loops", "indexing", "range"],
+    "linter_codes": [],
+    "text": "A loop that walks a sequence must derive its bound from that sequence's length, not from a hardcoded literal.",
+    "rationale": "A literal bound drifts out of sync the moment the sequence's size changes, producing an off-by-one IndexError or a silently skipped last element.",
+    "example_bad": "for i in range(10):\n    total += items[i]",
+    "example_good": "for i in range(len(items)):\n    total += items[i]"
+  },
+  {
+    "rule_id": "R7",
+    "title": "No dynamic execution or unsafe deserialisation of untrusted input",
+    "tags": ["unsafe-call", "eval", "exec", "pickle", "subprocess", "security"],
+    "linter_codes": ["B102", "B301", "B307", "B602"],
+    "text": "Code must not call eval, exec, or pickle.load on untrusted input, and must not invoke subprocess with shell=True on untrusted input.",
+    "rationale": "Each of these gives an attacker who controls the input a path to arbitrary code execution on the server.",
+    "example_bad": "total = eval(request.args.get('formula'))",
+    "example_good": "total = safe_evaluate_formula(request.args.get('formula'))"
+  },
+  {
+    "rule_id": "R8",
+    "title": "Resources are opened with a context manager",
+    "tags": ["io", "open", "file", "resource-leak"],
+    "linter_codes": [],
+    "text": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually.",
+    "rationale": "A manual close is skipped whenever an exception is raised between open and close, leaking a file descriptor.",
+    "example_bad": "f = open(path)\ndata = f.read()\nf.close()",
+    "example_good": "with open(path) as f:\n    data = f.read()"
+  }
+]

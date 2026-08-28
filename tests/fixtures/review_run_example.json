@@ -1,0 +1,101 @@
+{
+  "run_id": "11111111-1111-1111-1111-111111111111",
+  "created_at": "2026-08-28T12:00:00Z",
+  "mode": "seeded",
+  "case_id": "flaskcart-001",
+  "diff": {
+    "source": "seeded",
+    "case_id": "flaskcart-001",
+    "files": [
+      {
+        "path": "app.py",
+        "change_type": "modified",
+        "added_lines": [47, 48, 49],
+        "removed_lines": [45, 46],
+        "context_lines": [44, 50, 51, 52],
+        "before_code": "def delete_item(cart, key):\n    if key not in cart:\n        return False\n    del cart[key]\n    return True\n",
+        "after_code": "def delete_item(cart, key):\n    del cart[key]\n    return True\n",
+        "hunk_header": "@@ -44,6 +44,7 @@ def delete_item(cart, key):",
+        "enclosing_symbol": "delete_item"
+      }
+    ],
+    "raw_diff": "--- a/app.py\n+++ b/app.py\n@@ -44,6 +44,7 @@ def delete_item(cart, key):\n-    if key not in cart:\n-        return False\n     del cart[key]\n     return True\n"
+  },
+  "findings": [
+    {
+      "path": "app.py",
+      "findings": [],
+      "parse_error": null
+    }
+  ],
+  "retrieval": {
+    "rules": [
+      {
+        "rule_id": "R3",
+        "match_reason": "tag:delete, tag:mutates-shared-state",
+        "score": 2
+      }
+    ],
+    "precedents": [
+      {
+        "symbol": "remove_item",
+        "path": "app.py",
+        "line_start": 30,
+        "line_end": 38,
+        "snippet": "def remove_item(cart, key):\n    if key not in cart:\n        return False\n    del cart[key]\n    return True",
+        "match_reason": "sibling function in same class/module with overlapping name tokens"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "issue": {
+        "line": 47,
+        "type": "rule_violation",
+        "severity": "high",
+        "description": "delete_item deletes cart[key] without checking key existence first, so an unknown key raises KeyError instead of returning False.",
+        "citation": {
+          "type": "rule",
+          "reference": "R3",
+          "quote": "Any function that modifies shared state must check key existence before acting on it."
+        },
+        "suggested_patch": "def delete_item(cart, key):\n    if key not in cart:\n        return False\n    del cart[key]\n    return True",
+        "suggested_test": "def test_delete_item_missing_key_returns_false():\n    cart = {}\n    assert delete_item(cart, 'missing') is False"
+      },
+      "flags": []
+    }
+  ],
+  "rejected_issues": [
+    {
+      "issue": {
+        "line": 999,
+        "type": "defect_risk",
+        "severity": "low",
+        "description": "fabricated citation used only to exercise the validator in this fixture",
+        "citation": {
+          "type": "rule",
+          "reference": "R9",
+          "quote": "this rule id does not exist in the rulebook"
+        },
+        "suggested_patch": "",
+        "suggested_test": ""
+      },
+      "reason": "rule_not_retrieved"
+    }
+  ],
+  "status": "ok",
+  "error": null,
+  "meta": {
+    "model": "code-detective",
+    "backend": "local",
+    "prompt_tokens_est": 5210,
+    "latency_ms": {
+      "analysis": 820,
+      "retrieval": 12,
+      "llm": 9780,
+      "total": 10650
+    },
+    "attempts": 1,
+    "reductions_applied": []
+  }
+}

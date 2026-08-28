@@ -1,0 +1,18 @@
+{
+  "source": "seeded",
+  "case_id": "flaskcart-001",
+  "files": [
+    {
+      "path": "app.py",
+      "change_type": "modified",
+      "added_lines": [47, 48, 49],
+      "removed_lines": [45, 46],
+      "context_lines": [44, 50, 51, 52],
+      "before_code": "def delete_item(cart, key):\n    if key not in cart:\n        return False\n    del cart[key]\n    return True\n",
+      "after_code": "def delete_item(cart, key):\n    del cart[key]\n    return True\n",
+      "hunk_header": "@@ -44,6 +44,7 @@ def delete_item(cart, key):",
+      "enclosing_symbol": "delete_item"
+    }
+  ],
+  "raw_diff": "--- a/app.py\n+++ b/app.py\n@@ -44,6 +44,7 @@ def delete_item(cart, key):\n-    if key not in cart:\n-        return False\n     del cart[key]\n     return True\n"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "path": "app.py",
+    "findings": [
+      {
+        "line": 47,
+        "col": 5,
+        "tool": "flake8",
+        "code": "F841",
+        "message": "local variable 'result' is assigned to but never used",
+        "severity": "style",
+        "in_diff": true
+      },
+      {
+        "line": 12,
+        "col": 1,
+        "tool": "bandit",
+        "code": "B301",
+        "message": "Pickle library appears to be in use, possible security issue.",
+        "severity": "medium",
+        "in_diff": false
+      }
+    ],
+    "parse_error": null
+  }
+]

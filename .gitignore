@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+detective.db
+detective.db-*
+ollama_serve.log
+model_pull.log
+.pytest_cache/
+node_modules/
