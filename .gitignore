@@ -9,3 +9,4 @@ model_pull.log
 .pytest_cache/
 node_modules/
 uvicorn.log
+eval_run*.log

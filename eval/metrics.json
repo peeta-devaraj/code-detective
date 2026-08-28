@@ -1,18 +1,18 @@
 {
-  "issue_precision_overall": 0.875,
-  "issue_precision_per_run_mean": 0.875,
+  "issue_precision_overall": 1.0,
+  "issue_precision_per_run_mean": 1.0,
   "issue_precision_per_run_variance": 0.0,
-  "recall_per_run_mean": 0.6,
+  "recall_per_run_mean": 0.9,
   "recall_per_run_variance": 0.0,
   "clean_case_fp_rate_per_run_mean": 0.0,
   "clean_case_fp_rate_per_run_variance": 0.0,
-  "citation_validity_rate": 0.6666666666666666,
+  "citation_validity_rate": 0.7857142857142857,
   "schema_success_rate": 1.0,
-  "latency_total_p50_ms": 10083,
-  "latency_total_p95_ms": 16523,
-  "latency_llm_p50_ms": 9573,
-  "latency_llm_p95_ms": 16001,
+  "latency_total_p50_ms": 8947,
+  "latency_total_p95_ms": 15833,
+  "latency_llm_p50_ms": 8417,
+  "latency_llm_p95_ms": 15313,
   "total_llm_calls": 48,
-  "total_issues_generated": 36,
-  "total_issues_survived_validation": 24
+  "total_issues_generated": 42,
+  "total_issues_survived_validation": 33
 }
