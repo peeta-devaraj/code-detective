@@ -73,7 +73,13 @@ def _run_single_file(
         return findings, rule_matches, precedents, [], []
 
     validated, rejected = validate_all(
-        llm_result.output.issues, file_diff, rule_matches, rulebook, precedents, repo_slug
+        llm_result.output.issues,
+        file_diff,
+        rule_matches,
+        rulebook,
+        precedents,
+        repo_slug,
+        findings_in_diff=findings_in_diff,
     )
     return findings, rule_matches, precedents, validated, rejected
 

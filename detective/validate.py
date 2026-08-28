@@ -12,6 +12,7 @@ import re
 
 from detective.models import (
     FileDiff,
+    Finding,
     LLMIssue,
     Precedent,
     RejectedIssue,
@@ -39,6 +40,20 @@ def _v1_line_in_range(issue: LLMIssue, file_diff: FileDiff) -> tuple[bool, bool]
 
 def _v2_rule_retrieved(reference: str, retrieved_rules: list[RuleMatch]) -> bool:
     return reference in {r.rule_id for r in retrieved_rules}
+
+
+def _v2b_rule_corroborated_by_finding(rule: RulebookEntry, findings_in_diff: list[Finding]) -> bool:
+    """A rule tied to specific linter codes (e.g. R1 -> E501/F841) must be backed
+    by a real static-analysis finding on this diff, not just cited from memory.
+    Without this, an always-consider rule like R1 is trivially retrieved for
+    every run, and the model can attach a fabricated claim ("X is unused") to a
+    verbatim-but-irrelevant quote of the rule text and pass V2/V4 unchallenged
+    (see DECISIONS.md: found via eval false positives on clean cases where the
+    cited variable was, in fact, used). Rules with no linter_codes rely on
+    reasoning alone and are exempt from this check."""
+    if not rule.linter_codes:
+        return True
+    return any(f.code in rule.linter_codes for f in findings_in_diff)
 
 
 def _resolve_code_reference(
@@ -98,7 +113,9 @@ def validate_issue(
     rulebook: list[RulebookEntry],
     precedents: list[Precedent],
     repo_slug: str | None,
+    findings_in_diff: list[Finding] | None = None,
 ) -> ValidatedIssue | RejectedIssue:
+    findings_in_diff = findings_in_diff or []
     line_ok, is_context_only = _v1_line_in_range(issue, file_diff)
     if not line_ok:
         return RejectedIssue(issue=issue, reason="line_out_of_range")
@@ -111,6 +128,8 @@ def validate_issue(
         rule = next((r for r in rulebook if r.rule_id == issue.citation.reference), None)
         if rule is None:
             return RejectedIssue(issue=issue, reason="rule_not_retrieved")
+        if not _v2b_rule_corroborated_by_finding(rule, findings_in_diff):
+            return RejectedIssue(issue=issue, reason="rule_not_corroborated")
         quote_source = "\n".join([rule.text, rule.rationale, rule.example_bad, rule.example_good])
     else:  # citation.type == "code"
         quote_source = _resolve_code_reference(issue.citation.reference, precedents, repo_slug)
@@ -138,11 +157,14 @@ def validate_all(
     rulebook: list[RulebookEntry],
     precedents: list[Precedent],
     repo_slug: str | None,
+    findings_in_diff: list[Finding] | None = None,
 ) -> tuple[list[ValidatedIssue], list[RejectedIssue]]:
     validated: list[ValidatedIssue] = []
     rejected: list[RejectedIssue] = []
     for issue in issues:
-        result = validate_issue(issue, file_diff, retrieved_rules, rulebook, precedents, repo_slug)
+        result = validate_issue(
+            issue, file_diff, retrieved_rules, rulebook, precedents, repo_slug, findings_in_diff
+        )
         if isinstance(result, ValidatedIssue):
             validated.append(result)
         else:

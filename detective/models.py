@@ -137,6 +137,7 @@ RejectReason = Literal[
     "rule_not_retrieved",
     "citation_unresolvable",
     "quote_not_found",
+    "rule_not_corroborated",
 ]
 
 

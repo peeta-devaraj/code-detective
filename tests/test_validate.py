@@ -1,5 +1,5 @@
 from detective.diffing import structured_diff_from_seeded
-from detective.models import Citation, LLMIssue, RuleMatch
+from detective.models import Citation, Finding, LLMIssue, RuleMatch
 from detective.rulebook import load_rulebook
 from detective.validate import validate_all, validate_issue
 
@@ -94,3 +94,49 @@ def test_unresolvable_code_citation_is_rejected():
     )
     result = validate_issue(issue, file_diff, retrieved_rules=[], rulebook=RULEBOOK, precedents=[], repo_slug="flaskcart")
     assert result.reason == "citation_unresolvable"
+
+
+def test_r1_citation_without_a_real_static_finding_is_rejected():
+    # Reproduces a real eval false positive: the model cited R1 (always-consider,
+    # trivially retrieved) with a verbatim quote of R1's own rule text, claiming
+    # a variable was unused when it wasn't -- flake8 never actually flagged it.
+    file_diff = _flaskcart_001_diff()
+    retrieved = [RuleMatch(rule_id="R1", match_reason="always-consider", score=0)]
+    issue = LLMIssue(
+        line=20,
+        type="style",
+        severity="low",
+        description="Variable 'x' is assigned but never used.",
+        citation=Citation(
+            type="rule",
+            reference="R1",
+            quote="local variables that are assigned but never used must be removed",
+        ),
+    )
+    validated, rejected = validate_all(
+        [issue], file_diff, retrieved, RULEBOOK, precedents=[], repo_slug="flaskcart", findings_in_diff=[]
+    )
+    assert validated == []
+    assert rejected[0].reason == "rule_not_corroborated"
+
+
+def test_r1_citation_with_a_real_matching_finding_is_accepted():
+    file_diff = _flaskcart_001_diff()
+    retrieved = [RuleMatch(rule_id="R1", match_reason="always-consider", score=0)]
+    issue = LLMIssue(
+        line=20,
+        type="style",
+        severity="low",
+        description="Variable 'x' is assigned but never used.",
+        citation=Citation(
+            type="rule",
+            reference="R1",
+            quote="local variables that are assigned but never used must be removed",
+        ),
+    )
+    real_finding = Finding(line=20, col=1, tool="flake8", code="F841", message="unused", severity="style", in_diff=True)
+    validated, rejected = validate_all(
+        [issue], file_diff, retrieved, RULEBOOK, precedents=[], repo_slug="flaskcart", findings_in_diff=[real_finding]
+    )
+    assert rejected == []
+    assert len(validated) == 1
