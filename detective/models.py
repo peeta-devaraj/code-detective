@@ -29,7 +29,7 @@ class FileDiff(BaseModel):
 
 
 class StructuredDiff(BaseModel):
-    source: Literal["seeded", "pasted"]
+    source: Literal["seeded", "pasted", "custom"]
     case_id: Optional[str] = None
     files: list[FileDiff] = Field(default_factory=list)
     raw_diff: str = ""
@@ -157,7 +157,7 @@ class RejectedIssue(BaseModel):
 # 6.6 ReviewRun
 # --------------------------------------------------------------------------
 
-RunMode = Literal["seeded", "pasted", "replay"]
+RunMode = Literal["seeded", "pasted", "custom", "replay"]
 RunStatus = Literal["ok", "no_issues", "error"]
 Backend = Literal["local", "hosted_fallback"]
 

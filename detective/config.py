@@ -25,6 +25,14 @@ MAX_DIFF_TEXT_BYTES = 100_000
 MAX_DIFF_FILES = 20
 MAX_DIFF_LINES = 5000
 
+# Custom (user-supplied local path) repo caps. Same spirit as the diff caps
+# above: bound the blast radius of an arbitrary repo on a laptop, not just an
+# arbitrary diff. A file count cap on the AST-walk during precedent indexing;
+# an individual-file size cap so one huge generated file can't blow up a
+# single ast.parse call.
+CUSTOM_REPO_MAX_FILES = int(os.environ.get("DETECTIVE_CUSTOM_REPO_MAX_FILES", "3000"))
+CUSTOM_REPO_MAX_FILE_BYTES = int(os.environ.get("DETECTIVE_CUSTOM_REPO_MAX_FILE_BYTES", "500000"))
+
 # Static analysis, section 7.2.
 STATIC_ANALYSIS_TIMEOUT_S = 20
 

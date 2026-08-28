@@ -14,10 +14,45 @@ from typing import Optional
 import git
 import unidiff
 
-from detective.config import DIFF_UNIFIED_CONTEXT_LINES, REPOS_DIR
+from detective.config import (
+    CUSTOM_REPO_MAX_FILES,
+    DIFF_UNIFIED_CONTEXT_LINES,
+    REPOS_DIR,
+)
 from detective.models import FileDiff, StructuredDiff
 
 _NULL_BYTE_RE = re.compile("\x00")
+
+
+def validate_custom_repo_path(repo_path: str) -> Path:
+    """Section 15-style input hardening, extended to a user-supplied local path
+    instead of pasted text. Never clones from a URL and never extracts an
+    upload -- only ever reads a directory the user already has on disk, so
+    the remote-fetch / archive-extraction attack surfaces never exist here.
+    Raises ValueError with a message safe to show the user on any failure."""
+    if not repo_path or not repo_path.strip():
+        raise ValueError("repo_path is required")
+    resolved = Path(repo_path).expanduser().resolve()
+    if not resolved.is_dir():
+        raise ValueError(f"'{repo_path}' is not a directory that exists on this machine")
+    if not (resolved / ".git").is_dir():
+        raise ValueError(f"'{repo_path}' is not a git repository (no .git directory)")
+    try:
+        resolved.relative_to(REPOS_DIR.resolve())
+        raise ValueError("this path is one of the locked demo repos -- use mode: 'seeded' instead")
+    except ValueError as exc:
+        if "locked demo repos" in str(exc):
+            raise
+        # relative_to raised because it's genuinely outside REPOS_DIR -- fine.
+    file_count = 0
+    for _ in resolved.rglob("*.py"):
+        file_count += 1
+        if file_count > CUSTOM_REPO_MAX_FILES:
+            raise ValueError(
+                f"repo has more than {CUSTOM_REPO_MAX_FILES} Python files; "
+                "point this at a smaller subdirectory, or raise CUSTOM_REPO_MAX_FILES"
+            )
+    return resolved
 
 
 def find_enclosing_symbol(source: str, target_line: int) -> Optional[str]:
@@ -131,31 +166,59 @@ def _file_diff_from_patched_file(
     )
 
 
-def structured_diff_from_seeded(repo_slug: str, case_id: str, base_sha: str, head_sha: str) -> StructuredDiff:
-    """FR1: generate a diff between two commits in a locked demo repo."""
-    repo_path = REPOS_DIR / repo_slug / "repo"
+_WORKING_TREE = "WORKING_TREE"  # sentinel head_ref: uncommitted changes vs base_ref
+
+
+def _structured_diff_from_git_refs(
+    repo_path: Path, source: str, case_id: Optional[str], base_ref: str, head_ref: str
+) -> StructuredDiff:
+    """Shared low-level diff generation: works identically for a locked demo
+    repo or an arbitrary local repo the caller has already validated."""
     repo = git.Repo(repo_path)
-    raw_diff = repo.git.diff(base_sha, head_sha, unified=DIFF_UNIFIED_CONTEXT_LINES)
+    if head_ref == _WORKING_TREE:
+        raw_diff = repo.git.diff(base_ref, unified=DIFF_UNIFIED_CONTEXT_LINES)
+    else:
+        raw_diff = repo.git.diff(base_ref, head_ref, unified=DIFF_UNIFIED_CONTEXT_LINES)
     patch_set = unidiff.PatchSet(raw_diff)
+
+    def _show(ref: str, path: str) -> Optional[str]:
+        try:
+            return repo.git.show(f"{ref}:{path}")
+        except git.GitCommandError:
+            return None
 
     files: list[FileDiff] = []
     for patched_file in patch_set:
         path = patched_file.path
-        before_code = None
-        after_code = None
-        if not patched_file.is_added_file:
-            try:
-                before_code = repo.git.show(f"{base_sha}:{path}")
-            except git.GitCommandError:
-                before_code = None
-        if not patched_file.is_removed_file:
-            try:
-                after_code = repo.git.show(f"{head_sha}:{path}")
-            except git.GitCommandError:
-                after_code = None
+        before_code = None if patched_file.is_added_file else _show(base_ref, path)
+        if patched_file.is_removed_file:
+            after_code = None
+        elif head_ref == _WORKING_TREE:
+            working_file = repo_path / path
+            after_code = working_file.read_text(encoding="utf-8", errors="ignore") if working_file.is_file() else None
+        else:
+            after_code = _show(head_ref, path)
         files.append(_file_diff_from_patched_file(patched_file, before_code, after_code))
 
-    return StructuredDiff(source="seeded", case_id=case_id, files=files, raw_diff=raw_diff)
+    return StructuredDiff(source=source, case_id=case_id, files=files, raw_diff=raw_diff)
+
+
+def structured_diff_from_seeded(repo_slug: str, case_id: str, base_sha: str, head_sha: str) -> StructuredDiff:
+    """FR1: generate a diff between two commits in a locked demo repo."""
+    repo_path = REPOS_DIR / repo_slug / "repo"
+    return _structured_diff_from_git_refs(repo_path, "seeded", case_id, base_sha, head_sha)
+
+
+def structured_diff_from_custom_repo(
+    repo_path: str, base_ref: str, head_ref: str = _WORKING_TREE
+) -> StructuredDiff:
+    """Diff a repo the user already has cloned locally -- not the 3 locked demo
+    repos. `head_ref` defaults to the working tree (uncommitted changes vs
+    base_ref); pass an explicit ref/sha to diff two committed states instead.
+    Caller (detective.api / detective.pipeline) is responsible for path
+    validation via `validate_custom_repo_path` before calling this."""
+    resolved = validate_custom_repo_path(repo_path)
+    return _structured_diff_from_git_refs(resolved, "custom", None, base_ref, head_ref)
 
 
 def _looks_like_unified_diff(text: str) -> bool:

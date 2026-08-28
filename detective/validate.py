@@ -20,7 +20,7 @@ from detective.models import (
     RulebookEntry,
     ValidatedIssue,
 )
-from detective.precedent import IndexedFunction, build_function_index
+from detective.precedent import IndexedFunction, build_function_index_at, resolve_repo_root
 
 _WHITESPACE_RE = re.compile(r"\s+")
 
@@ -89,8 +89,9 @@ def _resolve_code_reference(
         if (p.path == left or p.symbol == left) and p.line_start <= line <= p.line_end:
             return p.snippet
 
-    if repo_slug:
-        index: list[IndexedFunction] = build_function_index(repo_slug)
+    repo_root = resolve_repo_root(repo_slug)
+    if repo_root:
+        index: list[IndexedFunction] = build_function_index_at(repo_root)
         for f in index:
             if (f.name == left or f.path == left) and f.line_start <= line <= f.line_end:
                 return f.source

@@ -54,11 +54,37 @@ Most tests are pure/offline (fixtures in `tests/fixtures/`). A handful in
 `tests/test_pipeline.py` and `tests/test_api.py` hit the live local model and
 are skipped automatically if Ollama isn't reachable.
 
+## Reviewing a real local repo
+
+Beyond the 3 locked demo repos, you can point it at any git repo you already
+have cloned on this machine:
+
+```bash
+.venv/Scripts/python -m detective.pipeline --repo-path "C:\path\to\your\repo"
+# or specify refs explicitly:
+.venv/Scripts/python -m detective.pipeline --repo-path "C:\path\to\your\repo" --base-ref HEAD~1 --head-ref HEAD
+```
+
+Same thing in the UI: click "Local Repo", paste a path, "Check path" to
+validate it first, then "Review this". Defaults to reviewing your
+**uncommitted working-tree changes** against `HEAD`.
+
+This deliberately only accepts a local filesystem path -- never a git URL to
+clone, never an uploaded archive -- so it doesn't introduce a new
+remote-fetch or untrusted-archive attack surface; see `RAI_CHECKLIST.md` and
+`DECISIONS.md` for the guardrails (path validation, file-count/size caps).
+
 ## Non-goals
 
-Not a whole-repo auditor, not a chatbot, not an arbitrary-repo upload tool,
-never executes analysed code, no embeddings (the rulebook is small and fixed;
-tag matching is exact and explainable). See `CLAUDE_CODE_CONTEXT.md` section 2.
+Not a whole-repo auditor (reviews one diff at a time, same as the locked
+demo repos), not a chatbot, never executes analysed code, no embeddings (the
+rulebook is small and fixed; tag matching is exact and explainable). See
+`CLAUDE_CODE_CONTEXT.md` section 2 -- note the original spec's "not an
+arbitrary-repo upload tool" non-goal was deliberately relaxed for local
+paths only; see the "Reviewing a real local repo" section above and
+`DECISIONS.md` for why that's a materially different, lower-risk thing than
+what section 2 was actually guarding against (a stranger's untrusted upload
+over a network).
 
 ## Key decisions
 

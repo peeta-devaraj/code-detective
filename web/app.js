@@ -314,12 +314,57 @@ async function runChallenge() {
   }
 }
 
+async function checkLocalRepo() {
+  const repoPath = $("#localrepo-path").value.trim();
+  const statusEl = $("#localrepo-status");
+  statusEl.textContent = "checking…";
+  try {
+    const result = await api("/api/custom-repo/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ repo_path: repoPath }),
+    });
+    statusEl.textContent = `OK -- current ref: ${result.current_ref || "?"}, uncommitted changes: ${result.has_uncommitted_changes}`;
+    statusEl.className = "text-xs mt-2 text-emerald-400";
+  } catch (e) {
+    statusEl.textContent = e.message;
+    statusEl.className = "text-xs mt-2 text-red-400";
+  }
+}
+
+async function runLocalRepo() {
+  const repoPath = $("#localrepo-path").value.trim();
+  const baseRef = $("#localrepo-base-ref").value.trim() || undefined;
+  const headRef = $("#localrepo-head-ref").value.trim() || undefined;
+  setLoading("reviewing local repo diff…");
+  try {
+    const run = await api("/api/review", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode: "custom", repo_path: repoPath, base_ref: baseRef, head_ref: headRef }),
+    });
+    render(run);
+  } catch (e) {
+    if (e.status === 400) {
+      renderError("DIFF_PARSE_FAILED", e.message);
+    } else if (e.status === 413) {
+      renderError("INPUT_TOO_LARGE", e.message);
+    } else {
+      renderError("MODEL_UNAVAILABLE", e.message);
+    }
+  }
+}
+
 $("#repo-select").addEventListener("change", (e) => loadCases(e.target.value));
 $("#run-case-btn").addEventListener("click", runSeededCase);
 $("#replay-btn").addEventListener("click", runReplay);
 $("#challenge-btn").addEventListener("click", () => $("#challenge-panel").classList.toggle("hidden"));
 $("#challenge-close-btn").addEventListener("click", () => $("#challenge-panel").classList.add("hidden"));
 $("#challenge-run-btn").addEventListener("click", runChallenge);
+$("#localrepo-btn").addEventListener("click", () => $("#localrepo-panel").classList.toggle("hidden"));
+$("#localrepo-close-btn").addEventListener("click", () => $("#localrepo-panel").classList.add("hidden"));
+$("#localrepo-check-btn").addEventListener("click", checkLocalRepo);
+$("#localrepo-run-btn").addEventListener("click", runLocalRepo);
 document.addEventListener("click", (e) => {
   if (e.target.id === "retry-btn") runSeededCase();
 });

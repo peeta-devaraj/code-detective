@@ -5,6 +5,7 @@ import json
 import statistics
 from pathlib import Path
 
+import git
 import requests
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
@@ -22,6 +23,7 @@ from detective.config import (
     REPO_ROOT,
     REPOS_DIR,
 )
+from detective.diffing import validate_custom_repo_path
 from detective.models import ReviewRun
 from detective.pipeline import run_review
 
@@ -33,6 +35,9 @@ class ReviewRequest(BaseModel):
     mode: str
     repo_slug: str | None = None
     case_id: str | None = None
+    repo_path: str | None = None
+    base_ref: str | None = None
+    head_ref: str | None = None
     diff_text: str | None = None
 
 
@@ -150,11 +155,49 @@ def post_review(body: ReviewRequest):
                 status="error",
                 error=RunError(code="DIFF_PARSE_FAILED", message=str(exc)),
             )
+    elif body.mode == "custom":
+        if not body.repo_path:
+            raise HTTPException(status_code=400, detail="custom mode requires repo_path")
+        try:
+            validate_custom_repo_path(body.repo_path)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        run = run_review(
+            "custom",
+            repo_path=body.repo_path,
+            base_ref=body.base_ref or "HEAD",
+            head_ref=body.head_ref or "WORKING_TREE",
+        )
     else:
-        raise HTTPException(status_code=400, detail="mode must be 'seeded' or 'pasted'")
+        raise HTTPException(status_code=400, detail="mode must be 'seeded', 'pasted', or 'custom'")
 
     store.save_run(run)
     return run
+
+
+@app.post("/api/custom-repo/check")
+def check_custom_repo(body: dict):
+    """Validate a local repo path before running a review against it -- lets
+    the UI show a clear error (not found / not git / too many files) without
+    paying for a full pipeline run first."""
+    repo_path = body.get("repo_path", "")
+    try:
+        resolved = validate_custom_repo_path(repo_path)
+    except ValueError as exc:
+        return JSONResponse(status_code=400, content={"ok": False, "detail": str(exc)})
+    try:
+        repo = git.Repo(resolved)
+        current_branch = repo.active_branch.name if not repo.head.is_detached else repo.head.commit.hexsha[:8]
+        dirty = repo.is_dirty(untracked_files=False)
+    except Exception:
+        current_branch = None
+        dirty = None
+    return {
+        "ok": True,
+        "resolved_path": str(resolved),
+        "current_ref": current_branch,
+        "has_uncommitted_changes": dirty,
+    }
 
 
 @app.post("/api/review/{run_id}/replay")

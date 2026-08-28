@@ -14,7 +14,12 @@ from datetime import datetime, timezone
 
 from detective.analysis import analyze_file
 from detective.config import DETECTIVE_MODEL
-from detective.diffing import structured_diff_from_pasted, structured_diff_from_seeded
+from detective.diffing import (
+    structured_diff_from_custom_repo,
+    structured_diff_from_pasted,
+    structured_diff_from_seeded,
+    validate_custom_repo_path,
+)
 from detective.llm import call_llm
 from detective.models import (
     AnalysisFindings,
@@ -33,8 +38,11 @@ from detective.validate import validate_all
 
 
 def _run_single_file(
-    file_diff, repo_slug, rulebook, timings: dict
+    file_diff, repo_context, rulebook, timings: dict
 ) -> tuple[AnalysisFindings, list[RuleMatch], list[Precedent], list, list]:
+    """repo_context is either a locked demo repo's slug or an absolute path to
+    an arbitrary local repo (custom mode) -- retrieve_precedents/validate_all
+    both resolve either shape via detective.precedent.resolve_repo_root."""
     t0 = time.perf_counter()
     findings = analyze_file(file_diff.path, file_diff.after_code or "", file_diff.added_lines, file_diff.context_lines)
     timings["analysis"] = timings.get("analysis", 0) + int((time.perf_counter() - t0) * 1000)
@@ -49,7 +57,7 @@ def _run_single_file(
     rule_matches = retrieve_rules(
         [f.code for f in findings_in_diff], changed_line_text, file_diff.enclosing_symbol, rulebook
     )
-    precedents = retrieve_precedents(repo_slug, file_diff.path, file_diff.enclosing_symbol, file_diff.after_code or "")
+    precedents = retrieve_precedents(repo_context, file_diff.path, file_diff.enclosing_symbol, file_diff.after_code or "")
     timings["retrieval"] = timings.get("retrieval", 0) + int((time.perf_counter() - t0) * 1000)
 
     rules = [r for r in rulebook if r.rule_id in {m.rule_id for m in rule_matches}]
@@ -78,7 +86,7 @@ def _run_single_file(
         rule_matches,
         rulebook,
         precedents,
-        repo_slug,
+        repo_context,
         findings_in_diff=findings_in_diff,
     )
     return findings, rule_matches, precedents, validated, rejected
@@ -91,13 +99,23 @@ def run_review(
     base_sha: str | None = None,
     head_sha: str | None = None,
     diff_text: str | None = None,
+    repo_path: str | None = None,
+    base_ref: str | None = None,
+    head_ref: str | None = None,
 ) -> ReviewRun:
     run_id = str(uuid.uuid4())
     created_at = datetime.now(timezone.utc).isoformat()
     rulebook = load_rulebook()
 
+    repo_context: str | None = repo_slug  # what precedent/validate resolve against
     if mode in ("seeded", "replay"):
         diff = structured_diff_from_seeded(repo_slug, case_id, base_sha, head_sha)
+    elif mode == "custom":
+        diff = structured_diff_from_custom_repo(repo_path, base_ref or "HEAD", head_ref or "WORKING_TREE")
+        # Re-resolve to the same absolute path structured_diff_from_custom_repo
+        # validated, so precedent/validate see the identical directory even if
+        # the caller passed a relative path or "~".
+        repo_context = str(validate_custom_repo_path(repo_path))
     else:
         diff = structured_diff_from_pasted(diff_text or "")
 
@@ -118,7 +136,7 @@ def run_review(
     else:
         for file_diff in py_files:
             findings, rule_matches, precedents, validated, rejected = _run_single_file(
-                file_diff, repo_slug, rulebook, timings
+                file_diff, repo_context, rulebook, timings
             )
             all_findings.append(findings)
             all_rule_matches.extend(rule_matches)
@@ -177,10 +195,20 @@ def main() -> None:
     parser.add_argument("--repo", dest="repo_slug", help="Demo repo slug, e.g. flaskcart")
     parser.add_argument("--case", dest="case_id", help="Case id from that repo's cases.json")
     parser.add_argument("--diff-file", dest="diff_file", help="Path to a pasted diff/snippet file")
+    parser.add_argument("--repo-path", dest="repo_path", help="Path to a real local git repo (custom mode)")
+    parser.add_argument("--base-ref", dest="base_ref", default="HEAD", help="Custom mode: base ref/sha (default HEAD)")
+    parser.add_argument(
+        "--head-ref",
+        dest="head_ref",
+        default="WORKING_TREE",
+        help="Custom mode: head ref/sha, or WORKING_TREE for uncommitted changes (default)",
+    )
     parser.add_argument("--output", dest="output", help="Write the ReviewRun JSON here (default: stdout)")
     args = parser.parse_args()
 
-    if args.repo_slug and args.case_id:
+    if args.repo_path:
+        run = run_review("custom", repo_path=args.repo_path, base_ref=args.base_ref, head_ref=args.head_ref)
+    elif args.repo_slug and args.case_id:
         import json as _json
         from pathlib import Path
 
@@ -199,7 +227,7 @@ def main() -> None:
         text = open(args.diff_file, encoding="utf-8").read()
         run = run_review("pasted", diff_text=text)
     else:
-        parser.error("provide --repo/--case or --diff-file")
+        parser.error("provide --repo-path, --repo/--case, or --diff-file")
         return
 
     output_json = run.model_dump_json(indent=2)
