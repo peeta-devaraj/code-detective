@@ -1,0 +1,50 @@
+[
+  {
+    "case_id": "notesapi-001",
+    "title": "create_note drops title validation",
+    "base_sha": "6b88b29469b605aff724b644350e0cf21968da51",
+    "head_sha": "55d15bce581a2af92e1abeeaddcd95c8f6713537",
+    "seeded_issue": {"rule_id": "R2", "line": 4, "description": "create_note no longer validates that title is a non-empty string"},
+    "fixed_sha": "c417dea383fb906534e78a54ad47d89c033f560d"
+  },
+  {
+    "case_id": "notesapi-002",
+    "title": "create_note gains a mutable default argument",
+    "base_sha": "c417dea383fb906534e78a54ad47d89c033f560d",
+    "head_sha": "89d23c52cec8386cd09096b52f42b6fb72fe44ab",
+    "seeded_issue": {"rule_id": "R5", "line": 4, "description": "tags=[] is a mutable default argument shared across calls"},
+    "fixed_sha": "735898070e7dc599e6c21b048c92026072c726b1"
+  },
+  {
+    "case_id": "notesapi-003",
+    "title": "run_query switches to eval on untrusted expressions",
+    "base_sha": "735898070e7dc599e6c21b048c92026072c726b1",
+    "head_sha": "25c6c84d99fb0e6668ce7c0a60ef32f83e2fee3f",
+    "seeded_issue": {"rule_id": "R7", "line": 33, "description": "run_query evaluates a caller-supplied expression with eval()"},
+    "fixed_sha": "9af89dc892ae69ca44f4018571781565c4167c4f"
+  },
+  {
+    "case_id": "notesapi-004",
+    "title": "delete_note drops its existence check",
+    "base_sha": "9af89dc892ae69ca44f4018571781565c4167c4f",
+    "head_sha": "6225f7fd93a583f122cff39b88de88e59a269a26",
+    "seeded_issue": {"rule_id": "R3", "line": 13, "description": "delete_note deletes store[note_id] without checking existence first"},
+    "fixed_sha": "f4a8ddfcb5cea4619c11a376b9e79881454c0e6d"
+  },
+  {
+    "case_id": "notesapi-clean-001",
+    "title": "Add note_count helper",
+    "base_sha": "f4a8ddfcb5cea4619c11a376b9e79881454c0e6d",
+    "head_sha": "56585c62074da02adc7ae357885e7e44f0956483",
+    "seeded_issue": null,
+    "fixed_sha": null
+  },
+  {
+    "case_id": "notesapi-clean-002",
+    "title": "Include tags in search_notes matching",
+    "base_sha": "56585c62074da02adc7ae357885e7e44f0956483",
+    "head_sha": "6005b5e763b12eb4e4e121a346e433478898fae6",
+    "seeded_issue": null,
+    "fixed_sha": null
+  }
+]
