@@ -126,8 +126,9 @@ def build_user_prompt(
         text, tokens = render(), estimate_tokens(render())
 
     if tokens > max_tokens and window > PROMPT_CONTEXT_WINDOW_LINES_MIN:
+        old_window = window
         window = PROMPT_CONTEXT_WINDOW_LINES_MIN
-        reductions.append("shrank context window 20 -> 8")
+        reductions.append(f"shrank context window {old_window} -> {window}")
         text, tokens = render(), estimate_tokens(render())
 
     if tokens > max_tokens and len(active_rules) > 1:

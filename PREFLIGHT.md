@@ -50,6 +50,28 @@ p50: 9.78s   p95: 14.30s
 **LATENCY GATE PASSED.** p95 (14.30s) is well under the 45s NFR4 threshold, despite
 partial CPU offload. No further remediation applied.
 
+## Context window raised to the model's native ceiling (post-hoc, on request)
+
+`ollama show code-detective` reports `context length 32768` as this model's
+actual trained ceiling (Qwen2.5-Coder-7B). Tested num_ctx at 8192 (original),
+16384, and 32768 with the same latency_probe.py payload:
+
+| num_ctx | GPU residency | p50 | p95 |
+|---|---|---|---|
+| 8192  | 82% GPU / 18% CPU | 9.78s | 14.30s |
+| 16384 | 76% GPU / 24% CPU | 3.47s | 14.84s |
+| 32768 | 70% GPU / 30% CPU | 3.36s | 14.14s |
+
+Latency does not meaningfully degrade even at the full 32768 ceiling -- still
+far under the 45s NFR4 gate. Went with 32768 (the model's actual max) rather
+than stopping at an arbitrary intermediate value, since there was no
+latency reason to leave headroom on the table. `DETECTIVE_MAX_PROMPT_TOKENS`
+raised from 6400 to 28000 to match (`detective/config.py`), and the prompt
+window (`PROMPT_CONTEXT_WINDOW_LINES`) widened from 20 to 60 lines either
+side of a hunk, since real (non-demo) repos will have bigger files than the
+locked demo repos and now have the budget to show more of them before the
+reduction ladder needs to trim anything.
+
 ## Server env for the rest of the build
 ```
 OLLAMA_FLASH_ATTENTION=1
