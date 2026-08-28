@@ -1,5 +1,55 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Code Detective</title></head>
-<body><p>placeholder, replaced by the Detective Board UI</p></body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Code Detective</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+<div id="app">
+  <header class="border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <h1 class="text-lg font-semibold">Code Detective</h1>
+      <span id="backend-badge" class="text-xs px-2 py-1 rounded-full bg-slate-800 text-slate-300">checking backend…</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <select id="repo-select" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-sm"></select>
+      <select id="case-select" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-sm"></select>
+      <button id="run-case-btn" class="bg-indigo-600 hover:bg-indigo-500 text-sm px-3 py-1 rounded">Run case</button>
+      <button id="replay-btn" class="bg-slate-700 hover:bg-slate-600 text-sm px-3 py-1 rounded hidden">Replay fixed diff</button>
+      <button id="challenge-btn" class="bg-amber-600 hover:bg-amber-500 text-sm px-3 py-1 rounded">Judge Challenge Mode</button>
+    </div>
+  </header>
+
+  <div id="challenge-panel" class="hidden border-b border-slate-800 px-4 py-3 bg-slate-900">
+    <textarea id="challenge-input" rows="6" placeholder="Paste a unified diff, or just type/paste a Python snippet…" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-sm font-mono"></textarea>
+    <div class="mt-2 flex gap-2">
+      <button id="challenge-run-btn" class="bg-indigo-600 hover:bg-indigo-500 text-sm px-3 py-1 rounded">Review this</button>
+      <button id="challenge-close-btn" class="bg-slate-700 hover:bg-slate-600 text-sm px-3 py-1 rounded">Close</button>
+    </div>
+  </div>
+
+  <main id="board" class="grid grid-cols-[280px_1fr_360px] gap-0 relative">
+    <section id="evidence-col" class="border-r border-slate-800 p-3 overflow-y-auto max-h-[calc(100vh-56px)]">
+      <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-2">Evidence</h2>
+      <div id="evidence-list" class="space-y-2 text-sm"></div>
+    </section>
+
+    <section id="diff-col" class="p-3 overflow-y-auto max-h-[calc(100vh-56px)] relative">
+      <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-2">The Diff</h2>
+      <div id="diff-content"></div>
+    </section>
+
+    <section id="case-col" class="border-l border-slate-800 p-3 overflow-y-auto max-h-[calc(100vh-56px)]">
+      <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-2">The Case</h2>
+      <div id="case-list" class="space-y-3 text-sm"></div>
+    </section>
+
+    <svg id="connector-overlay" class="absolute inset-0 pointer-events-none" style="width:100%;height:100%"></svg>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
 </html>

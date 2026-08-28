@@ -1,0 +1,31 @@
+body { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+
+.code-line { white-space: pre; padding: 0 4px; border-radius: 2px; }
+.code-line.added { background: rgba(34, 197, 94, 0.12); }
+.code-line.flagged { background: rgba(239, 68, 68, 0.18); outline: 1px solid rgba(239, 68, 68, 0.5); }
+.code-line .gutter { color: #64748b; display: inline-block; width: 3.5em; text-align: right; margin-right: 0.75em; user-select: none; }
+.code-line.flagged .gutter { color: #f87171; }
+
+.evidence-card, .case-card {
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #0f172a;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.evidence-card:hover, .case-card:hover { border-color: #6366f1; }
+.evidence-card.active, .case-card.active { border-color: #f87171; box-shadow: 0 0 0 1px #f87171; }
+
+.badge { font-size: 0.65rem; padding: 1px 6px; border-radius: 999px; }
+.badge.high { background: #7f1d1d; color: #fecaca; }
+.badge.medium { background: #78350f; color: #fde68a; }
+.badge.low { background: #1e3a8a; color: #bfdbfe; }
+.badge.rejected { background: #334155; color: #cbd5e1; }
+.badge.flag { background: #334155; color: #cbd5e1; margin-left: 4px; }
+
+#connector-overlay path { fill: none; stroke: #f87171; stroke-width: 2; stroke-dasharray: 6 4; }
+
+.state-panel { padding: 24px; border-radius: 8px; border: 1px dashed #334155; text-align: center; color: #94a3b8; }
+.state-panel.success { border-color: #16a34a; color: #86efac; }
+.state-panel.error { border-color: #dc2626; color: #fca5a5; }
