@@ -8,3 +8,4 @@ ollama_serve.log
 model_pull.log
 .pytest_cache/
 node_modules/
+uvicorn.log

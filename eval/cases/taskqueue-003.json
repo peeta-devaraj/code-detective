@@ -1,0 +1,16 @@
+{
+  "case_id": "taskqueue-003",
+  "repo_slug": "taskqueue",
+  "kind": "seeded",
+  "diff_source": {
+    "base_sha": "366719c0c4b386f008b3b30f61b560d53e55879d",
+    "head_sha": "0c79c5a569dc000af510a876c445c75383a9e5c5"
+  },
+  "expected": {
+    "has_issue": true,
+    "line": 33,
+    "rule_id": "R8",
+    "category": "defect_risk",
+    "description_of_truth": "save_state opens the file manually and closes it, leaking the descriptor if write() raises"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "notesapi-001",
+  "repo_slug": "notesapi",
+  "kind": "seeded",
+  "diff_source": {
+    "base_sha": "6b88b29469b605aff724b644350e0cf21968da51",
+    "head_sha": "55d15bce581a2af92e1abeeaddcd95c8f6713537"
+  },
+  "expected": {
+    "has_issue": true,
+    "line": 7,
+    "rule_id": "R2",
+    "category": "defect_risk",
+    "description_of_truth": "create_note no longer validates that title is a non-empty string"
+  }
+}

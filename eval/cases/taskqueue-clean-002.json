@@ -1,0 +1,16 @@
+{
+  "case_id": "taskqueue-clean-002",
+  "repo_slug": "taskqueue",
+  "kind": "clean",
+  "diff_source": {
+    "base_sha": "494f01f12fa0ea8a9df61da748121c6aa8703c13",
+    "head_sha": "51a2d02620922684872e75ab16335134b1bf6016"
+  },
+  "expected": {
+    "has_issue": false,
+    "line": null,
+    "rule_id": null,
+    "category": null,
+    "description_of_truth": "no injected defect; change is behavior-preserving"
+  }
+}

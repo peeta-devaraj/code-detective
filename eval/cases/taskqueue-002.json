@@ -1,0 +1,16 @@
+{
+  "case_id": "taskqueue-002",
+  "repo_slug": "taskqueue",
+  "kind": "seeded",
+  "diff_source": {
+    "base_sha": "59b49de3cf5f2fbcc2c6a2a1b4e7b062f11cf4b9",
+    "head_sha": "f805b1a03de2fbf74b4e77f8263033ba93555424"
+  },
+  "expected": {
+    "has_issue": true,
+    "line": 27,
+    "rule_id": "R6",
+    "category": "defect_risk",
+    "description_of_truth": "process_batch loops range(10) instead of a bound derived from batch_size and queue length, indexing past the queue when it has fewer than 10 items"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "flaskcart-001",
+  "repo_slug": "flaskcart",
+  "kind": "seeded",
+  "diff_source": {
+    "base_sha": "5bb73c81833a733dace0db1edd155e115e4cf6eb",
+    "head_sha": "902d0ecc091f0ea274736e9c8ba8b5b22037e57f"
+  },
+  "expected": {
+    "has_issue": true,
+    "line": 20,
+    "rule_id": "R3",
+    "category": "defect_risk",
+    "description_of_truth": "delete_item deletes cart[key] without checking existence first"
+  }
+}

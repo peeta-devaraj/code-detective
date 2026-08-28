@@ -1,0 +1,16 @@
+{
+  "case_id": "notesapi-003",
+  "repo_slug": "notesapi",
+  "kind": "seeded",
+  "diff_source": {
+    "base_sha": "735898070e7dc599e6c21b048c92026072c726b1",
+    "head_sha": "25c6c84d99fb0e6668ce7c0a60ef32f83e2fee3f"
+  },
+  "expected": {
+    "has_issue": true,
+    "line": 35,
+    "rule_id": "R7",
+    "category": "security_risk",
+    "description_of_truth": "run_query evaluates a caller-supplied expression with eval()"
+  }
+}

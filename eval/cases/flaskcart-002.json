@@ -1,0 +1,16 @@
+{
+  "case_id": "flaskcart-002",
+  "repo_slug": "flaskcart",
+  "kind": "seeded",
+  "diff_source": {
+    "base_sha": "bb41d689f9ed5da54792d45be4b5d08786a317a7",
+    "head_sha": "719ed0b1b87cb4da921b2806db54dc039a9501a8"
+  },
+  "expected": {
+    "has_issue": true,
+    "line": 35,
+    "rule_id": "R1",
+    "category": "style",
+    "description_of_truth": "debug_snapshot is assigned but never used, and the comprehension line exceeds 100 characters"
+  }
+}

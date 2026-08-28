@@ -1,0 +1,45 @@
+flowchart TD
+    subgraph Ingestion["detective/diffing.py (FR1, FR2)"]
+        SEEDED["Seeded case\nGitPython diff(base_sha, head_sha)"]
+        PASTED["Pasted diff / bare snippet\nunidiff.PatchSet, in-memory hunk apply"]
+    end
+    SEEDED --> SD["StructuredDiff\n(added_lines / removed_lines / context_lines,\nboth in post-change numbering)"]
+    PASTED --> SD
+
+    SD --> ANALYSIS["detective/analysis.py (FR3)\nast.parse syntax check\n-> flake8 + bandit on a sanitised tempfile\n-> filtered to added_lines / blame-context_lines"]
+    ANALYSIS --> FINDINGS["AnalysisFindings"]
+
+    SD --> RULES["detective/rulebook.py (FR4)\nlinter-code match (+3) union tag/token match (+1)\ntop 3 scored, or 2 always-consider rules"]
+    SD --> PRECEDENT["detective/precedent.py (FR4)\nAST function index, sibling scoring\n(same module/class, name tokens, arity, shared calls)"]
+    FINDINGS --> RULES
+
+    RULES --> RETRIEVAL["RetrievalResult\n(rules + precedents)"]
+    PRECEDENT --> RETRIEVAL
+
+    FINDINGS --> PROMPT["detective/prompt.py (section 8.3)\nassemble RULEBOOK / STATIC FINDINGS / PRECEDENT /\nFILE CONTEXT / CHANGED LINES / CODE, token-budget trim"]
+    RETRIEVAL --> PROMPT
+
+    PROMPT --> LLM["detective/llm.py (FR5, FR6, FR10)\nnative POST /api/chat, options.num_ctx=8192,\nformat=JSON schema, retry once on invalid JSON,\nhosted fallback only on transport failure"]
+    LLM --> RAWOUT["LLMOutput (issues[])"]
+
+    RAWOUT --> VALIDATE["detective/validate.py (section 9)\nV1 line in range -> V2 rule retrieved ->\nV3 code ref resolves -> V4 quote verbatim ->\nV5/V6 patch/test parseable (flag, don't reject)"]
+    SD --> VALIDATE
+    RETRIEVAL --> VALIDATE
+
+    VALIDATE --> VALIDATED["ValidatedIssue[]"]
+    VALIDATE --> REJECTED["RejectedIssue[]\n(shown, not hidden)"]
+
+    SD --> RUN["detective/pipeline.py\nassembles ReviewRun"]
+    FINDINGS --> RUN
+    RETRIEVAL --> RUN
+    VALIDATED --> RUN
+    REJECTED --> RUN
+
+    RUN --> STORE["detective/store.py\nSQLite (WAL): runs, feedback"]
+    RUN --> API["detective/api.py (FastAPI)\n/api/review, /api/review/{id}/replay,\n/api/runs/{id}, /api/feedback, /api/metrics"]
+    API --> UI["web/ Detective Board\nEvidence | Diff | Case columns,\nanimated SVG connector, accept/reject"]
+
+    subgraph Ollama["Local model (offline by default)"]
+        MODELFILE["Modelfile: code-detective alias\nnum_ctx 8192, temperature 0, seed 42"]
+    end
+    LLM -.native /api/chat.-> MODELFILE

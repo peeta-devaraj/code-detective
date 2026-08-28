@@ -1,0 +1,16 @@
+{
+  "case_id": "flaskcart-clean-002",
+  "repo_slug": "flaskcart",
+  "kind": "clean",
+  "diff_source": {
+    "base_sha": "016f6a0fd801378d567aeb112153746dfa54efb0",
+    "head_sha": "9b729e8622704bcff75b98856ddb16c47238f2ea"
+  },
+  "expected": {
+    "has_issue": false,
+    "line": null,
+    "rule_id": null,
+    "category": null,
+    "description_of_truth": "no injected defect; change is behavior-preserving"
+  }
+}

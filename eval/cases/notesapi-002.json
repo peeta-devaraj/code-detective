@@ -1,0 +1,16 @@
+{
+  "case_id": "notesapi-002",
+  "repo_slug": "notesapi",
+  "kind": "seeded",
+  "diff_source": {
+    "base_sha": "c417dea383fb906534e78a54ad47d89c033f560d",
+    "head_sha": "89d23c52cec8386cd09096b52f42b6fb72fe44ab"
+  },
+  "expected": {
+    "has_issue": true,
+    "line": 4,
+    "rule_id": "R5",
+    "category": "defect_risk",
+    "description_of_truth": "tags=[] is a mutable default argument shared across calls"
+  }
+}

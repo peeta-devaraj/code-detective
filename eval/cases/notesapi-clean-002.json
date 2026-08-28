@@ -1,0 +1,16 @@
+{
+  "case_id": "notesapi-clean-002",
+  "repo_slug": "notesapi",
+  "kind": "clean",
+  "diff_source": {
+    "base_sha": "56585c62074da02adc7ae357885e7e44f0956483",
+    "head_sha": "6005b5e763b12eb4e4e121a346e433478898fae6"
+  },
+  "expected": {
+    "has_issue": false,
+    "line": null,
+    "rule_id": null,
+    "category": null,
+    "description_of_truth": "no injected defect; change is behavior-preserving"
+  }
+}

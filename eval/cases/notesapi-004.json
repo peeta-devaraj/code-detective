@@ -1,0 +1,16 @@
+{
+  "case_id": "notesapi-004",
+  "repo_slug": "notesapi",
+  "kind": "seeded",
+  "diff_source": {
+    "base_sha": "9af89dc892ae69ca44f4018571781565c4167c4f",
+    "head_sha": "6225f7fd93a583f122cff39b88de88e59a269a26"
+  },
+  "expected": {
+    "has_issue": true,
+    "line": 14,
+    "rule_id": "R3",
+    "category": "defect_risk",
+    "description_of_truth": "delete_note deletes store[note_id] without checking existence first"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "taskqueue-001",
+  "repo_slug": "taskqueue",
+  "kind": "seeded",
+  "diff_source": {
+    "base_sha": "1058b089ede1379af66d4d63fef8262e557944fd",
+    "head_sha": "8deb8f0f0c7b73fa7511718afea34ad9a56408cf"
+  },
+  "expected": {
+    "has_issue": true,
+    "line": 20,
+    "rule_id": "R4",
+    "category": "defect_risk",
+    "description_of_truth": "retry_task now uses a bare except instead of naming ValueError/RuntimeError"
+  }
+}
