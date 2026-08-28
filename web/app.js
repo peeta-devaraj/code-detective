@@ -27,17 +27,17 @@ async function refreshHealth() {
     const h = await api("/api/health");
     if (h.backend === "hosted") {
       badge.textContent = "Hosted API in use";
-      badge.className = "text-xs px-2 py-1 rounded-full bg-amber-700 text-amber-100";
+      badge.className = "badge badge-amber";
     } else if (h.model_ready) {
       badge.textContent = "Local, offline";
-      badge.className = "text-xs px-2 py-1 rounded-full bg-emerald-800 text-emerald-100";
+      badge.className = "badge badge-green";
     } else {
       badge.textContent = "Local model not ready";
-      badge.className = "text-xs px-2 py-1 rounded-full bg-red-800 text-red-100";
+      badge.className = "badge badge-red";
     }
   } catch (e) {
     badge.textContent = "Backend unreachable";
-    badge.className = "text-xs px-2 py-1 rounded-full bg-red-800 text-red-100";
+    badge.className = "badge badge-red";
   }
 }
 
@@ -57,33 +57,88 @@ async function loadCases(slug) {
   sel.innerHTML = cases.map((c) => `<option value="${c.case_id}">${c.title}</option>`).join("");
 }
 
-function setLoading(stageText) {
-  $("#diff-content").innerHTML = `<div class="state-panel">Reviewing…<br><span class="text-xs">${stageText}</span></div>`;
-  $("#evidence-list").innerHTML = "";
-  $("#case-list").innerHTML = "";
+function hideSummaryBar() {
+  $("#summary-bar").classList.remove("visible");
 }
 
-function renderError(code, message) {
-  const help = {
-    MODEL_UNAVAILABLE: "Start the local model with: OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve",
-    SCHEMA_INVALID: "The model did not return valid analysis after two attempts.",
-    DIFF_PARSE_FAILED: "Could not parse this as a unified diff.",
-    TIMEOUT: "The model call exceeded the timeout.",
-    INPUT_TOO_LARGE: "Input exceeds the configured size limits.",
-  };
+function setLoading(stageText) {
+  hideSummaryBar();
   $("#diff-content").innerHTML = `
-    <div class="state-panel error">
-      <div class="font-semibold">${code}</div>
-      <div class="text-sm mt-1">${message || ""}</div>
-      <div class="text-xs mt-2 text-slate-400">${help[code] || ""}</div>
-      <button id="retry-btn" class="mt-3 bg-slate-700 hover:bg-slate-600 text-sm px-3 py-1 rounded">Retry</button>
+    <div class="state-card">
+      <div class="state-card-header">&#128260; Review in progress</div>
+      <div class="state-card-body">
+        <div class="spinner"></div>
+        <div class="state-title">Reviewing Changes</div>
+        <div class="state-sub">${stageText}</div>
+      </div>
     </div>`;
   $("#evidence-list").innerHTML = "";
   $("#case-list").innerHTML = "";
 }
 
-function severityBadge(sev) {
-  return `<span class="badge ${sev}">${sev}</span>`;
+function renderError(code, message) {
+  hideSummaryBar();
+  const help = {
+    MODEL_UNAVAILABLE: "Start the local model with: OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve",
+    SCHEMA_INVALID: "The model did not return valid analysis after two attempts.",
+    DIFF_PARSE_FAILED: "Could not parse this as a unified diff.",
+    INVALID_REPO_PATH: "Check the path exists, is a git repo, and isn't one of the locked demo repos.",
+    TIMEOUT: "The model call exceeded the timeout.",
+    INPUT_TOO_LARGE: "Input exceeds the configured size limits.",
+  };
+  $("#diff-content").innerHTML = `
+    <div class="state-card error">
+      <div class="state-card-header">&#9888; Error</div>
+      <div class="state-card-body">
+        <div class="state-icon-circle error">&#10007;</div>
+        <div class="state-title">${code}</div>
+        <div class="state-sub" style="font-family:var(--font-sans);margin-top:6px">${message || ""}</div>
+        <div class="state-sub" style="margin-top:10px">${help[code] || ""}</div>
+        <button id="retry-btn" class="btn btn-secondary" style="margin-top:16px">Retry</button>
+      </div>
+    </div>`;
+  $("#evidence-list").innerHTML = "";
+  $("#case-list").innerHTML = "";
+}
+
+const SEVERITY_ICON = { high: "&#9888;", medium: "&#9679;", low: "&#128161;" };
+const SEVERITY_LABEL = { high: "critical", medium: "warning", low: "suggestion" };
+
+function computeScore(run) {
+  const counts = { high: 0, medium: 0, low: 0 };
+  for (const vi of run.issues || []) counts[vi.issue.severity] = (counts[vi.issue.severity] || 0) + 1;
+  const score = Math.max(0, 100 - (counts.high * 15 + counts.medium * 6 + counts.low * 2));
+  return { score, counts };
+}
+
+function renderSummaryBar(run) {
+  const bar = $("#summary-bar");
+  if (run.status === "error") {
+    hideSummaryBar();
+    return;
+  }
+  const { score, counts } = computeScore(run);
+  bar.classList.add("visible");
+
+  const ring = $("#score-ring-value");
+  const circumference = 2 * Math.PI * 27;
+  const fraction = score / 100;
+  ring.setAttribute("stroke-dasharray", `${circumference * fraction} ${circumference}`);
+  ring.style.stroke = score >= 80 ? "var(--green)" : score >= 50 ? "var(--amber)" : "var(--red)";
+  $("#score-ring-label").textContent = score;
+
+  const totalStatic = (run.findings || []).reduce((n, f) => n + f.findings.length, 0);
+  if (counts.high + counts.medium + counts.low === 0) {
+    $("#summary-title").textContent = "No Issues Found";
+    $("#summary-sub").textContent = `${run.retrieval.rules.length} rule(s) considered, ${totalStatic} static finding(s) reviewed.`;
+  } else {
+    $("#summary-title").textContent = "Review Complete";
+    $("#summary-sub").textContent = `${run.issues.length} validated issue(s), ${run.rejected_issues.length} suppressed by the citation validator.`;
+  }
+
+  $("#stat-critical").textContent = counts.high;
+  $("#stat-warnings").textContent = counts.medium;
+  $("#stat-suggestions").textContent = counts.low;
 }
 
 function renderEvidence(run) {
@@ -92,25 +147,25 @@ function renderEvidence(run) {
   const findings = (run.findings || []).flatMap((f) => f.findings.filter((x) => x.in_diff));
   const items = [];
   rules.forEach((r) => {
-    items.push(`<div class="evidence-card" data-evidence-id="rule-${r.rule_id}" data-kind="rule" data-ref="${r.rule_id}">
-      <div class="font-semibold text-indigo-300">${r.rule_id}</div>
-      <div class="text-xs text-slate-400">${r.match_reason}</div>
+    items.push(`<div class="evidence-card" data-ref="${r.rule_id}">
+      <div class="ev-title">${r.rule_id}</div>
+      <div class="ev-sub">${r.match_reason}</div>
     </div>`);
   });
   findings.forEach((f, i) => {
-    items.push(`<div class="evidence-card" data-evidence-id="finding-${i}" data-kind="finding">
-      <div class="font-semibold text-amber-300">${f.tool} ${f.code}</div>
-      <div class="text-xs text-slate-400">line ${f.line}: ${f.message}</div>
+    items.push(`<div class="evidence-card finding" data-ref="finding-${i}">
+      <div class="ev-title">${f.tool} ${f.code}</div>
+      <div class="ev-sub">line ${f.line}: ${f.message}</div>
     </div>`);
   });
-  list.innerHTML = items.join("") || `<div class="text-xs text-slate-500">No rules or static findings retrieved.</div>`;
+  list.innerHTML = items.join("") || `<div class="ev-sub">No rules or static findings retrieved.</div>`;
 }
 
 function renderDiff(run) {
   const container = $("#diff-content");
   const fileDiff = run.diff.files.find((f) => f.change_type !== "skipped_non_python") || run.diff.files[0];
   if (!fileDiff) {
-    container.innerHTML = `<div class="state-panel">No file content to show.</div>`;
+    container.innerHTML = `<div class="state-card"><div class="state-card-body">No file content to show.</div></div>`;
     return;
   }
   const parseErrorFinding = (run.findings || [])
@@ -127,36 +182,40 @@ function renderDiff(run) {
       if (addedLines.has(lineno)) classes.push("added");
       if (flaggedLines.has(lineno)) classes.push("flagged");
       const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-      return `<div class="${classes.join(" ")}" data-line="${lineno}"><span class="gutter">${lineno}</span>${escaped}</div>`;
+      const marker = addedLines.has(lineno) ? "+" : " ";
+      return `<div class="${classes.join(" ")}" data-line="${lineno}"><span class="gutter">${marker} ${lineno}</span>${escaped}</div>`;
     })
     .join("");
 
   let banner = "";
   if (parseErrorFinding) {
-    banner = `<div class="state-panel error mb-3">SYNTAX_ERROR_IN_RESULT<br><span class="text-xs">${parseErrorFinding.message} (line ${parseErrorFinding.line})</span></div>`;
+    banner = `<div class="state-card error" style="max-width:none;margin:0 0 14px"><div class="state-card-header">&#9888; SYNTAX_ERROR_IN_RESULT</div><div class="state-card-body" style="padding:16px;text-align:left"><div class="state-sub" style="font-family:var(--font-sans)">${parseErrorFinding.message} (line ${parseErrorFinding.line})</div></div></div>`;
   }
 
-  container.innerHTML = `${banner}<div class="text-xs text-slate-500 mb-2">${fileDiff.path}${fileDiff.enclosing_symbol ? " · " + fileDiff.enclosing_symbol : ""}</div><div id="code-block">${rows}</div>`;
+  container.innerHTML = `${banner}<div class="diff-file-label">${fileDiff.path}${fileDiff.enclosing_symbol ? " &middot; " + fileDiff.enclosing_symbol : ""}</div><div id="code-block">${rows}</div>`;
 }
 
 function renderIssueCard(vi, index) {
   const issue = vi.issue;
-  const flagsHtml = (vi.flags || []).map((f) => `<span class="badge flag">${f}</span>`).join("");
-  return `<div class="case-card" data-issue-index="${index}" data-line="${issue.line}" data-ref="${issue.citation.reference}">
-    <div class="flex items-center justify-between">
-      <span class="font-semibold">${issue.type}</span>
-      ${severityBadge(issue.severity)}
+  const sevKey = SEVERITY_LABEL[issue.severity] || "suggestion";
+  const flagsHtml = (vi.flags || []).map((f) => `<span class="case-flag">${f.replace(/_/g, " ")}</span>`).join("");
+  return `<div class="case-card sev-${issue.severity}" data-issue-index="${index}" data-line="${issue.line}" data-ref="${issue.citation.reference}">
+    <div class="case-head">
+      <span class="case-icon sev-${issue.severity}">${SEVERITY_ICON[issue.severity] || "&#128161;"}</span>
+      <div>
+        <div class="case-title">${issue.type.replace(/_/g, " ")}</div>
+        <div class="case-meta">line ${issue.line} &middot; ${sevKey}</div>
+      </div>
     </div>
-    <div class="text-xs text-slate-400 mt-1">line ${issue.line}${flagsHtml}</div>
-    <div class="mt-2">${issue.description}</div>
-    <div class="mt-2 text-xs bg-slate-950 border border-slate-800 rounded p-2">
-      <span class="text-indigo-300">${issue.citation.reference}</span>: "${issue.citation.quote}"
-    </div>
-    ${issue.suggested_patch ? `<pre class="mt-2 text-xs bg-slate-950 border border-slate-800 rounded p-2 overflow-x-auto">${issue.suggested_patch}</pre>` : ""}
-    ${issue.suggested_test ? `<pre class="mt-2 text-xs bg-slate-950 border border-slate-800 rounded p-2 overflow-x-auto">${issue.suggested_test}</pre>` : ""}
-    <div class="mt-2 flex gap-2">
-      <button class="accept-btn bg-emerald-700 hover:bg-emerald-600 text-xs px-2 py-1 rounded" data-index="${index}">Accept</button>
-      <button class="reject-btn bg-red-800 hover:bg-red-700 text-xs px-2 py-1 rounded" data-index="${index}">Reject</button>
+    ${flagsHtml ? `<div class="case-flags">${flagsHtml}</div>` : ""}
+    <div class="case-section-label">Why it matters</div>
+    <div class="case-body">${issue.description}</div>
+    <div class="case-citation"><span class="cite-ref">${issue.citation.reference}</span>: &ldquo;${issue.citation.quote}&rdquo;</div>
+    ${issue.suggested_patch ? `<div class="case-section-label">Suggested fix</div><div class="code-suggestion">${issue.suggested_patch.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</div>` : ""}
+    ${issue.suggested_test ? `<div class="case-section-label">Suggested test</div><div class="code-suggestion">${issue.suggested_test.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</div>` : ""}
+    <div class="case-actions">
+      <button class="pill-btn accept accept-btn" data-index="${index}">Accept</button>
+      <button class="pill-btn reject reject-btn" data-index="${index}">Reject</button>
     </div>
   </div>`;
 }
@@ -172,24 +231,34 @@ function renderCases(run) {
   const hasRejectedOnly = run.issues.length === 0 && run.rejected_issues.length > 0;
 
   if (run.issues.length === 0 && !hasRejectedOnly) {
-    list.innerHTML = `<div class="state-panel success">No rule violations found in the changed lines.<br>
-      <span class="text-xs">${run.retrieval.rules.length} rule(s) considered, ${
-      (run.findings || []).reduce((n, f) => n + f.findings.length, 0)
-    } static finding(s) reviewed.</span></div>`;
+    const totalStatic = (run.findings || []).reduce((n, f) => n + f.findings.length, 0);
+    list.innerHTML = `<div class="state-card success" style="margin:20px auto">
+      <div class="state-card-header">&#10003; No issues found</div>
+      <div class="state-card-body">
+        <div class="state-icon-circle success">&#10003;</div>
+        <div class="state-title">No rule violations found</div>
+        <div class="state-sub" style="font-family:var(--font-sans);margin-top:6px">${run.retrieval.rules.length} rule(s) considered, ${totalStatic} static finding(s) reviewed.</div>
+      </div>
+    </div>`;
     return;
   }
 
   let html = run.issues.map((vi, i) => renderIssueCard(vi, i)).join("");
 
   if (hasRejectedOnly) {
-    html = `<div class="state-panel">Findings were suppressed because they could not be verified against a rule or existing code.</div>` + html;
+    html = `<div class="state-card" style="margin:0 0 16px;max-width:none">
+      <div class="state-card-body" style="padding:18px;text-align:left">
+        <div class="state-title" style="font-size:14px">Findings were suppressed</div>
+        <div class="state-sub" style="font-family:var(--font-sans);margin-top:6px">They could not be verified against a rule or existing code.</div>
+      </div>
+    </div>` + html;
   }
 
   if (run.rejected_issues.length > 0) {
-    html += `<div class="mt-4 text-xs text-slate-500">
+    html += `<div class="rejected-list">
       ${run.rejected_issues.length} finding(s) suppressed by the citation validator:
-      <ul class="list-disc ml-4 mt-1">
-        ${run.rejected_issues.map((r) => `<li>line ${r.issue.line}: ${r.reason}</li>`).join("")}
+      <ul style="margin:6px 0 0;padding-left:16px">
+        ${run.rejected_issues.map((r) => `<li>line ${r.issue.line}: ${r.reason.replace(/_/g, " ")}</li>`).join("")}
       </ul>
     </div>`;
   }
@@ -219,9 +288,10 @@ async function submitFeedback(issueIndex, verdict) {
   });
   const card = document.querySelector(`.case-card[data-issue-index="${issueIndex}"]`);
   if (card) {
-    card.classList.add("opacity-50");
+    card.style.opacity = "0.5";
     const label = document.createElement("div");
-    label.className = "text-xs mt-2 text-slate-400";
+    label.className = "case-meta";
+    label.style.marginTop = "8px";
     label.textContent = verdict === "accept" ? "Accepted" : "Rejected";
     card.appendChild(label);
   }
@@ -229,8 +299,8 @@ async function submitFeedback(issueIndex, verdict) {
 
 function clearConnection() {
   $("#connector-overlay").innerHTML = "";
-  document.querySelectorAll(".evidence-card.active, .case-card.active, .code-line.flagged-hover").forEach((el) => {
-    el.classList.remove("active", "flagged-hover");
+  document.querySelectorAll(".evidence-card.active, .case-card.active").forEach((el) => {
+    el.classList.remove("active");
   });
 }
 
@@ -261,17 +331,18 @@ function highlightConnection(card) {
 
 function render(run) {
   state.run = run;
+  renderSummaryBar(run);
   renderEvidence(run);
   renderDiff(run);
   renderCases(run);
   wireCardInteractions();
-  $("#replay-btn").classList.toggle("hidden", run.mode !== "seeded");
+  $("#replay-btn").style.display = run.mode === "seeded" ? "" : "none";
 }
 
 async function runSeededCase() {
   const repoSlug = $("#repo-select").value;
   const caseId = $("#case-select").value;
-  setLoading("running static analysis…");
+  setLoading("running static analysis&hellip;");
   try {
     const run = await api("/api/review", {
       method: "POST",
@@ -286,7 +357,7 @@ async function runSeededCase() {
 
 async function runReplay() {
   if (!state.run) return;
-  setLoading("replaying fixed diff…");
+  setLoading("replaying fixed diff&hellip;");
   try {
     const run = await api(`/api/review/${state.run.run_id}/replay`, { method: "POST" });
     render(run);
@@ -297,7 +368,7 @@ async function runReplay() {
 
 async function runChallenge() {
   const text = $("#challenge-input").value;
-  setLoading("reviewing pasted input…");
+  setLoading("reviewing pasted input&hellip;");
   try {
     const run = await api("/api/review", {
       method: "POST",
@@ -318,6 +389,7 @@ async function checkLocalRepo() {
   const repoPath = $("#localrepo-path").value.trim();
   const statusEl = $("#localrepo-status");
   statusEl.textContent = "checking…";
+  statusEl.style.color = "var(--text-faint)";
   try {
     const result = await api("/api/custom-repo/check", {
       method: "POST",
@@ -325,10 +397,10 @@ async function checkLocalRepo() {
       body: JSON.stringify({ repo_path: repoPath }),
     });
     statusEl.textContent = `OK -- current ref: ${result.current_ref || "?"}, uncommitted changes: ${result.has_uncommitted_changes}`;
-    statusEl.className = "text-xs mt-2 text-emerald-400";
+    statusEl.style.color = "var(--green)";
   } catch (e) {
     statusEl.textContent = e.message;
-    statusEl.className = "text-xs mt-2 text-red-400";
+    statusEl.style.color = "var(--red)";
   }
 }
 
@@ -336,7 +408,7 @@ async function runLocalRepo() {
   const repoPath = $("#localrepo-path").value.trim();
   const baseRef = $("#localrepo-base-ref").value.trim() || undefined;
   const headRef = $("#localrepo-head-ref").value.trim() || undefined;
-  setLoading("reviewing local repo diff…");
+  setLoading("reviewing local repo diff&hellip;");
   try {
     const run = await api("/api/review", {
       method: "POST",
@@ -346,7 +418,7 @@ async function runLocalRepo() {
     render(run);
   } catch (e) {
     if (e.status === 400) {
-      renderError("DIFF_PARSE_FAILED", e.message);
+      renderError("INVALID_REPO_PATH", e.message);
     } else if (e.status === 413) {
       renderError("INPUT_TOO_LARGE", e.message);
     } else {

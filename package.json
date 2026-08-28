@@ -1,0 +1,8 @@
+{
+  "name": "code-detective-ui-tooling",
+  "private": true,
+  "description": "Dev-only tooling (Playwright) for visual regression snapshots of the Detective Board UI. Not part of the app itself.",
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}

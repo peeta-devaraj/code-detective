@@ -10,3 +10,5 @@ model_pull.log
 node_modules/
 uvicorn.log
 eval_run*.log
+ui_snapshots/
+package-lock.json
