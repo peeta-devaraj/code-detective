@@ -4,7 +4,7 @@
     "title": "delete_item drops its existence check",
     "base_sha": "5bb73c81833a733dace0db1edd155e115e4cf6eb",
     "head_sha": "902d0ecc091f0ea274736e9c8ba8b5b22037e57f",
-    "seeded_issue": {"rule_id": "R3", "line": 47, "description": "delete_item deletes cart[key] without checking existence first"},
+    "seeded_issue": {"rule_id": "R3", "line": 20, "description": "delete_item deletes cart[key] without checking existence first"},
     "fixed_sha": "bb41d689f9ed5da54792d45be4b5d08786a317a7"
   },
   {
@@ -12,7 +12,7 @@
     "title": "checkout_total gains an unused debug snapshot",
     "base_sha": "bb41d689f9ed5da54792d45be4b5d08786a317a7",
     "head_sha": "719ed0b1b87cb4da921b2806db54dc039a9501a8",
-    "seeded_issue": {"rule_id": "R1", "line": 20, "description": "debug_snapshot is assigned but never used, and the comprehension line exceeds 100 characters"},
+    "seeded_issue": {"rule_id": "R1", "line": 35, "description": "debug_snapshot is assigned but never used, and the comprehension line exceeds 100 characters"},
     "fixed_sha": "a75d1c6faef253b0ef5c02c6a3287006052b6bd8"
   },
   {

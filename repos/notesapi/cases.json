@@ -4,7 +4,7 @@
     "title": "create_note drops title validation",
     "base_sha": "6b88b29469b605aff724b644350e0cf21968da51",
     "head_sha": "55d15bce581a2af92e1abeeaddcd95c8f6713537",
-    "seeded_issue": {"rule_id": "R2", "line": 4, "description": "create_note no longer validates that title is a non-empty string"},
+    "seeded_issue": {"rule_id": "R2", "line": 7, "description": "create_note no longer validates that title is a non-empty string"},
     "fixed_sha": "c417dea383fb906534e78a54ad47d89c033f560d"
   },
   {
@@ -20,7 +20,7 @@
     "title": "run_query switches to eval on untrusted expressions",
     "base_sha": "735898070e7dc599e6c21b048c92026072c726b1",
     "head_sha": "25c6c84d99fb0e6668ce7c0a60ef32f83e2fee3f",
-    "seeded_issue": {"rule_id": "R7", "line": 33, "description": "run_query evaluates a caller-supplied expression with eval()"},
+    "seeded_issue": {"rule_id": "R7", "line": 35, "description": "run_query evaluates a caller-supplied expression with eval()"},
     "fixed_sha": "9af89dc892ae69ca44f4018571781565c4167c4f"
   },
   {
@@ -28,7 +28,7 @@
     "title": "delete_note drops its existence check",
     "base_sha": "9af89dc892ae69ca44f4018571781565c4167c4f",
     "head_sha": "6225f7fd93a583f122cff39b88de88e59a269a26",
-    "seeded_issue": {"rule_id": "R3", "line": 13, "description": "delete_note deletes store[note_id] without checking existence first"},
+    "seeded_issue": {"rule_id": "R3", "line": 14, "description": "delete_note deletes store[note_id] without checking existence first"},
     "fixed_sha": "f4a8ddfcb5cea4619c11a376b9e79881454c0e6d"
   },
   {

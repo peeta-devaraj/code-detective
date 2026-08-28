@@ -4,7 +4,7 @@
     "title": "retry_task widens to a bare except",
     "base_sha": "1058b089ede1379af66d4d63fef8262e557944fd",
     "head_sha": "8deb8f0f0c7b73fa7511718afea34ad9a56408cf",
-    "seeded_issue": {"rule_id": "R4", "line": 17, "description": "retry_task now uses a bare except instead of naming ValueError/RuntimeError"},
+    "seeded_issue": {"rule_id": "R4", "line": 20, "description": "retry_task now uses a bare except instead of naming ValueError/RuntimeError"},
     "fixed_sha": "59b49de3cf5f2fbcc2c6a2a1b4e7b062f11cf4b9"
   },
   {
@@ -12,7 +12,7 @@
     "title": "process_batch hardcodes its loop bound",
     "base_sha": "59b49de3cf5f2fbcc2c6a2a1b4e7b062f11cf4b9",
     "head_sha": "f805b1a03de2fbf74b4e77f8263033ba93555424",
-    "seeded_issue": {"rule_id": "R6", "line": 23, "description": "process_batch loops range(10) instead of a bound derived from batch_size and queue length, indexing past the queue when it has fewer than 10 items"},
+    "seeded_issue": {"rule_id": "R6", "line": 27, "description": "process_batch loops range(10) instead of a bound derived from batch_size and queue length, indexing past the queue when it has fewer than 10 items"},
     "fixed_sha": "366719c0c4b386f008b3b30f61b560d53e55879d"
   },
   {
@@ -20,7 +20,7 @@
     "title": "save_state stops using a context manager",
     "base_sha": "366719c0c4b386f008b3b30f61b560d53e55879d",
     "head_sha": "0c79c5a569dc000af510a876c445c75383a9e5c5",
-    "seeded_issue": {"rule_id": "R8", "line": 31, "description": "save_state opens the file manually and closes it, leaking the descriptor if write() raises"},
+    "seeded_issue": {"rule_id": "R8", "line": 33, "description": "save_state opens the file manually and closes it, leaking the descriptor if write() raises"},
     "fixed_sha": "3de3558588438832f8051ea079c036be88f0402a"
   },
   {
