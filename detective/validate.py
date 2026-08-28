@@ -29,6 +29,23 @@ def _normalize(text: str) -> str:
     return _WHITESPACE_RE.sub(" ", text.strip())
 
 
+def _quote_matches(quote: str, source: str) -> bool:
+    """V4. Verbatim-substring check, tolerant of a model-added trailing period
+    where it truncated mid-sentence (e.g. quoting up through "...input." when
+    the rule text actually continues "...input, and must not..."). Found via
+    an eval false negative: a correct R7 finding was rejected only because the
+    model's quote ended in "." instead of ",". Still requires the rest of the
+    quote to be an exact verbatim substring -- this does not weaken the
+    anti-hallucination guarantee, it only forgives one trailing character."""
+    normalized_quote = _normalize(quote)
+    normalized_source = _normalize(source)
+    if normalized_quote in normalized_source:
+        return True
+    if normalized_quote.endswith(".") and normalized_quote[:-1] in normalized_source:
+        return True
+    return False
+
+
 def _v1_line_in_range(issue: LLMIssue, file_diff: FileDiff) -> tuple[bool, bool]:
     """Returns (passed, is_context_only)."""
     if issue.line in file_diff.added_lines:
@@ -136,7 +153,7 @@ def validate_issue(
         if quote_source is None:
             return RejectedIssue(issue=issue, reason="citation_unresolvable")
 
-    if _normalize(issue.citation.quote) not in _normalize(quote_source):
+    if not _quote_matches(issue.citation.quote, quote_source):
         return RejectedIssue(issue=issue, reason="quote_not_found")
 
     flags: list[str] = []

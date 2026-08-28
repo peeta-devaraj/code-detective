@@ -4,7 +4,7 @@
     "title": "create_note drops title validation",
     "base_sha": "6b88b29469b605aff724b644350e0cf21968da51",
     "head_sha": "55d15bce581a2af92e1abeeaddcd95c8f6713537",
-    "seeded_issue": {"rule_id": "R2", "line": 7, "description": "create_note no longer validates that title is a non-empty string"},
+    "seeded_issue": {"rule_id": "R2", "line": 4, "description": "create_note no longer validates that title is a non-empty string"},
     "fixed_sha": "c417dea383fb906534e78a54ad47d89c033f560d"
   },
   {

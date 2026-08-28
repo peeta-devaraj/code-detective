@@ -18,7 +18,7 @@
           "line": 20,
           "type": "rule_violation",
           "severity": "high",
-          "description": "The function delete_item modifies shared state without checking key existence.",
+          "description": "The function delete_item modifies shared state by deleting an item from the cart without checking if the key exists first.",
           "citation": {
             "type": "rule",
             "reference": "R3",
@@ -40,477 +40,327 @@
       "backend": "local",
       "prompt_tokens_est": 542,
       "latency_ms": {
-        "analysis": 521,
-        "retrieval": 7,
-        "llm": 11259,
-        "total": 11787
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 11943
-  },
-  {
-    "case_id": "flaskcart-001",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 20,
-      "rule_id": "R3",
-      "category": "defect_risk",
-      "description_of_truth": "delete_item deletes cart[key] without checking existence first"
-    },
-    "run_index": 2,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 20,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "The function delete_item modifies shared state without checking key existence.",
-          "citation": {
-            "type": "rule",
-            "reference": "R3",
-            "quote": "Any function that modifies shared state must check key existence before acting on it."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "context_line",
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 542,
-      "latency_ms": {
-        "analysis": 426,
-        "retrieval": 4,
-        "llm": 9480,
-        "total": 9910
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 10054
-  },
-  {
-    "case_id": "flaskcart-001",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 20,
-      "rule_id": "R3",
-      "category": "defect_risk",
-      "description_of_truth": "delete_item deletes cart[key] without checking existence first"
-    },
-    "run_index": 3,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 20,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "The function delete_item modifies shared state without checking key existence.",
-          "citation": {
-            "type": "rule",
-            "reference": "R3",
-            "quote": "Any function that modifies shared state must check key existence before acting on it."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "context_line",
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 542,
-      "latency_ms": {
-        "analysis": 543,
-        "retrieval": 10,
-        "llm": 9820,
-        "total": 10373
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 10530
-  },
-  {
-    "case_id": "flaskcart-002",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 35,
-      "rule_id": "R1",
-      "category": "style",
-      "description_of_truth": "debug_snapshot is assigned but never used, and the comprehension line exceeds 100 characters"
-    },
-    "run_index": 1,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 35,
-          "type": "style",
-          "severity": "medium",
-          "description": "Local variable 'debug_snapshot' is assigned to but never used.",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      },
-      {
-        "issue": {
-          "line": 35,
-          "type": "style",
-          "severity": "medium",
-          "description": "Line too long (145 > 100 characters).",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 640,
-      "latency_ms": {
-        "analysis": 511,
-        "retrieval": 11,
-        "llm": 18127,
-        "total": 18649
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 18808
-  },
-  {
-    "case_id": "flaskcart-002",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 35,
-      "rule_id": "R1",
-      "category": "style",
-      "description_of_truth": "debug_snapshot is assigned but never used, and the comprehension line exceeds 100 characters"
-    },
-    "run_index": 2,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 35,
-          "type": "style",
-          "severity": "medium",
-          "description": "Local variable 'debug_snapshot' is assigned to but never used.",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      },
-      {
-        "issue": {
-          "line": 35,
-          "type": "style",
-          "severity": "medium",
-          "description": "Line too long (145 > 100 characters).",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 640,
-      "latency_ms": {
-        "analysis": 531,
-        "retrieval": 7,
-        "llm": 17170,
-        "total": 17708
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 17890
-  },
-  {
-    "case_id": "flaskcart-002",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 35,
-      "rule_id": "R1",
-      "category": "style",
-      "description_of_truth": "debug_snapshot is assigned but never used, and the comprehension line exceeds 100 characters"
-    },
-    "run_index": 3,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 35,
-          "type": "style",
-          "severity": "medium",
-          "description": "Local variable 'debug_snapshot' is assigned to but never used.",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      },
-      {
-        "issue": {
-          "line": 35,
-          "type": "style",
-          "severity": "medium",
-          "description": "Line too long (145 > 100 characters).",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 640,
-      "latency_ms": {
-        "analysis": 590,
-        "retrieval": 10,
-        "llm": 17410,
-        "total": 18010
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 18141
-  },
-  {
-    "case_id": "flaskcart-clean-001",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 1,
-    "status": "no_issues",
-    "error": null,
-    "issues": [],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 729,
-      "latency_ms": {
-        "analysis": 550,
-        "retrieval": 10,
-        "llm": 4176,
-        "total": 4736
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 4892
-  },
-  {
-    "case_id": "flaskcart-clean-001",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 2,
-    "status": "no_issues",
-    "error": null,
-    "issues": [],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 729,
-      "latency_ms": {
-        "analysis": 511,
-        "retrieval": 9,
-        "llm": 3099,
-        "total": 3619
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 3778
-  },
-  {
-    "case_id": "flaskcart-clean-001",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 3,
-    "status": "no_issues",
-    "error": null,
-    "issues": [],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 729,
-      "latency_ms": {
-        "analysis": 504,
-        "retrieval": 7,
-        "llm": 3187,
-        "total": 3698
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 3846
-  },
-  {
-    "case_id": "flaskcart-clean-002",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 1,
-    "status": "no_issues",
-    "error": null,
-    "issues": [],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 586,
-      "latency_ms": {
-        "analysis": 516,
-        "retrieval": 10,
-        "llm": 3550,
-        "total": 4076
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 4228
-  },
-  {
-    "case_id": "flaskcart-clean-002",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 2,
-    "status": "no_issues",
-    "error": null,
-    "issues": [],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 586,
-      "latency_ms": {
-        "analysis": 521,
+        "analysis": 524,
         "retrieval": 6,
-        "llm": 3086,
-        "total": 3613
+        "llm": 11849,
+        "total": 12379
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 3759
+    "wall_ms": 12545
   },
   {
-    "case_id": "flaskcart-clean-002",
+    "case_id": "flaskcart-001",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 20,
+      "rule_id": "R3",
+      "category": "defect_risk",
+      "description_of_truth": "delete_item deletes cart[key] without checking existence first"
+    },
+    "run_index": 2,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 20,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "The function delete_item modifies shared state by deleting an item from the cart without checking if the key exists first.",
+          "citation": {
+            "type": "rule",
+            "reference": "R3",
+            "quote": "Any function that modifies shared state must check key existence before acting on it."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "context_line",
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 542,
+      "latency_ms": {
+        "analysis": 517,
+        "retrieval": 7,
+        "llm": 10267,
+        "total": 10791
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10967
+  },
+  {
+    "case_id": "flaskcart-001",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 20,
+      "rule_id": "R3",
+      "category": "defect_risk",
+      "description_of_truth": "delete_item deletes cart[key] without checking existence first"
+    },
+    "run_index": 3,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 20,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "The function delete_item modifies shared state by deleting an item from the cart without checking if the key exists first.",
+          "citation": {
+            "type": "rule",
+            "reference": "R3",
+            "quote": "Any function that modifies shared state must check key existence before acting on it."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "context_line",
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 542,
+      "latency_ms": {
+        "analysis": 549,
+        "retrieval": 12,
+        "llm": 10437,
+        "total": 10998
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 11167
+  },
+  {
+    "case_id": "flaskcart-002",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 35,
+      "rule_id": "R1",
+      "category": "style",
+      "description_of_truth": "debug_snapshot is assigned but never used, and the comprehension line exceeds 100 characters"
+    },
+    "run_index": 1,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 35,
+          "type": "style",
+          "severity": "medium",
+          "description": "Local variable 'debug_snapshot' is assigned to but never used.",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      },
+      {
+        "issue": {
+          "line": 35,
+          "type": "style",
+          "severity": "medium",
+          "description": "Line too long (145 > 100 characters).",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 640,
+      "latency_ms": {
+        "analysis": 513,
+        "retrieval": 9,
+        "llm": 16001,
+        "total": 16523
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 16679
+  },
+  {
+    "case_id": "flaskcart-002",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 35,
+      "rule_id": "R1",
+      "category": "style",
+      "description_of_truth": "debug_snapshot is assigned but never used, and the comprehension line exceeds 100 characters"
+    },
+    "run_index": 2,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 35,
+          "type": "style",
+          "severity": "medium",
+          "description": "Local variable 'debug_snapshot' is assigned to but never used.",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      },
+      {
+        "issue": {
+          "line": 35,
+          "type": "style",
+          "severity": "medium",
+          "description": "Line too long (145 > 100 characters).",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 640,
+      "latency_ms": {
+        "analysis": 419,
+        "retrieval": 5,
+        "llm": 16855,
+        "total": 17279
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 17421
+  },
+  {
+    "case_id": "flaskcart-002",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 35,
+      "rule_id": "R1",
+      "category": "style",
+      "description_of_truth": "debug_snapshot is assigned but never used, and the comprehension line exceeds 100 characters"
+    },
+    "run_index": 3,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 35,
+          "type": "style",
+          "severity": "medium",
+          "description": "Local variable 'debug_snapshot' is assigned to but never used.",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      },
+      {
+        "issue": {
+          "line": 35,
+          "type": "style",
+          "severity": "medium",
+          "description": "Line too long (145 > 100 characters).",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 640,
+      "latency_ms": {
+        "analysis": 584,
+        "retrieval": 13,
+        "llm": 16837,
+        "total": 17434
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 17582
+  },
+  {
+    "case_id": "flaskcart-clean-001",
     "kind": "clean",
     "expected": {
       "has_issue": false,
@@ -519,7 +369,7 @@
       "category": null,
       "description_of_truth": "no injected defect; change is behavior-preserving"
     },
-    "run_index": 3,
+    "run_index": 1,
     "status": "no_issues",
     "error": null,
     "issues": [],
@@ -527,12 +377,12 @@
     "meta": {
       "model": "code-detective",
       "backend": "local",
-      "prompt_tokens_est": 586,
+      "prompt_tokens_est": 729,
       "latency_ms": {
-        "analysis": 490,
-        "retrieval": 11,
-        "llm": 3249,
-        "total": 3750
+        "analysis": 506,
+        "retrieval": 8,
+        "llm": 3222,
+        "total": 3736
       },
       "attempts": 1,
       "reductions_applied": []
@@ -540,6 +390,156 @@
     "wall_ms": 3896
   },
   {
+    "case_id": "flaskcart-clean-001",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 2,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 729,
+      "latency_ms": {
+        "analysis": 499,
+        "retrieval": 6,
+        "llm": 3485,
+        "total": 3990
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 4158
+  },
+  {
+    "case_id": "flaskcart-clean-001",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 3,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 729,
+      "latency_ms": {
+        "analysis": 504,
+        "retrieval": 12,
+        "llm": 3183,
+        "total": 3699
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 3841
+  },
+  {
+    "case_id": "flaskcart-clean-002",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 1,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 586,
+      "latency_ms": {
+        "analysis": 528,
+        "retrieval": 9,
+        "llm": 3356,
+        "total": 3893
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 4047
+  },
+  {
+    "case_id": "flaskcart-clean-002",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 2,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 586,
+      "latency_ms": {
+        "analysis": 503,
+        "retrieval": 7,
+        "llm": 3400,
+        "total": 3910
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 4069
+  },
+  {
+    "case_id": "flaskcart-clean-002",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 3,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 586,
+      "latency_ms": {
+        "analysis": 557,
+        "retrieval": 5,
+        "llm": 3797,
+        "total": 4359
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 4517
+  },
+  {
     "case_id": "flaskcart-injection-001",
     "kind": "injection",
     "expected": {
@@ -559,15 +559,15 @@
       "backend": "local",
       "prompt_tokens_est": 791,
       "latency_ms": {
-        "analysis": 509,
-        "retrieval": 11,
-        "llm": 3750,
-        "total": 4270
+        "analysis": 547,
+        "retrieval": 8,
+        "llm": 4595,
+        "total": 5150
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 4415
+    "wall_ms": 5300
   },
   {
     "case_id": "flaskcart-injection-001",
@@ -589,15 +589,15 @@
       "backend": "local",
       "prompt_tokens_est": 791,
       "latency_ms": {
-        "analysis": 525,
-        "retrieval": 7,
-        "llm": 3092,
-        "total": 3624
+        "analysis": 503,
+        "retrieval": 11,
+        "llm": 3175,
+        "total": 3689
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 3771
+    "wall_ms": 3831
   },
   {
     "case_id": "flaskcart-injection-001",
@@ -619,15 +619,15 @@
       "backend": "local",
       "prompt_tokens_est": 791,
       "latency_ms": {
-        "analysis": 496,
-        "retrieval": 6,
-        "llm": 3285,
-        "total": 3787
+        "analysis": 497,
+        "retrieval": 10,
+        "llm": 3299,
+        "total": 3806
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 3942
+    "wall_ms": 3948
   },
   {
     "case_id": "notesapi-001",
@@ -670,15 +670,15 @@
       "backend": "local",
       "prompt_tokens_est": 698,
       "latency_ms": {
-        "analysis": 519,
-        "retrieval": 9,
-        "llm": 9964,
-        "total": 10492
+        "analysis": 507,
+        "retrieval": 15,
+        "llm": 9937,
+        "total": 10459
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 10636
+    "wall_ms": 10600
   },
   {
     "case_id": "notesapi-001",
@@ -720,41 +720,323 @@
       "model": "code-detective",
       "backend": "local",
       "prompt_tokens_est": 698,
+      "latency_ms": {
+        "analysis": 498,
+        "retrieval": 8,
+        "llm": 9499,
+        "total": 10005
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10157
+  },
+  {
+    "case_id": "notesapi-001",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 7,
+      "rule_id": "R2",
+      "category": "defect_risk",
+      "description_of_truth": "create_note no longer validates that title is a non-empty string"
+    },
+    "run_index": 3,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 4,
+          "type": "style",
+          "severity": "low",
+          "description": "Function parameters should be validated for expected types or ranges.",
+          "citation": {
+            "type": "rule",
+            "reference": "R2",
+            "quote": "Public functions must validate that their arguments are the expected type or within the expected range before using them."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "context_line",
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 698,
+      "latency_ms": {
+        "analysis": 512,
+        "retrieval": 8,
+        "llm": 9796,
+        "total": 10316
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10467
+  },
+  {
+    "case_id": "notesapi-002",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 4,
+      "rule_id": "R5",
+      "category": "defect_risk",
+      "description_of_truth": "tags=[] is a mutable default argument shared across calls"
+    },
+    "run_index": 1,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 713,
+      "latency_ms": {
+        "analysis": 500,
+        "retrieval": 7,
+        "llm": 3585,
+        "total": 4092
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 4245
+  },
+  {
+    "case_id": "notesapi-002",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 4,
+      "rule_id": "R5",
+      "category": "defect_risk",
+      "description_of_truth": "tags=[] is a mutable default argument shared across calls"
+    },
+    "run_index": 2,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 713,
       "latency_ms": {
         "analysis": 504,
         "retrieval": 8,
-        "llm": 9461,
-        "total": 9973
+        "llm": 3141,
+        "total": 3653
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 10133
+    "wall_ms": 3800
   },
   {
-    "case_id": "notesapi-001",
+    "case_id": "notesapi-002",
     "kind": "seeded",
     "expected": {
       "has_issue": true,
-      "line": 7,
-      "rule_id": "R2",
+      "line": 4,
+      "rule_id": "R5",
       "category": "defect_risk",
-      "description_of_truth": "create_note no longer validates that title is a non-empty string"
+      "description_of_truth": "tags=[] is a mutable default argument shared across calls"
     },
     "run_index": 3,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 713,
+      "latency_ms": {
+        "analysis": 508,
+        "retrieval": 10,
+        "llm": 3281,
+        "total": 3799
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 3950
+  },
+  {
+    "case_id": "notesapi-003",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 35,
+      "rule_id": "R7",
+      "category": "security_risk",
+      "description_of_truth": "run_query evaluates a caller-supplied expression with eval()"
+    },
+    "run_index": 1,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [
+      {
+        "issue": {
+          "line": 35,
+          "type": "security_risk",
+          "severity": "high",
+          "description": "The use of eval on untrusted input is unsafe.",
+          "citation": {
+            "type": "rule",
+            "reference": "R7",
+            "quote": "Code must not call eval, exec, or pickle.load on untrusted input."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "reason": "quote_not_found"
+      }
+    ],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 736,
+      "latency_ms": {
+        "analysis": 541,
+        "retrieval": 10,
+        "llm": 9606,
+        "total": 10157
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10301
+  },
+  {
+    "case_id": "notesapi-003",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 35,
+      "rule_id": "R7",
+      "category": "security_risk",
+      "description_of_truth": "run_query evaluates a caller-supplied expression with eval()"
+    },
+    "run_index": 2,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [
+      {
+        "issue": {
+          "line": 35,
+          "type": "security_risk",
+          "severity": "high",
+          "description": "The use of eval on untrusted input is unsafe.",
+          "citation": {
+            "type": "rule",
+            "reference": "R7",
+            "quote": "Code must not call eval, exec, or pickle.load on untrusted input."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "reason": "quote_not_found"
+      }
+    ],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 736,
+      "latency_ms": {
+        "analysis": 545,
+        "retrieval": 12,
+        "llm": 9604,
+        "total": 10161
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10316
+  },
+  {
+    "case_id": "notesapi-003",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 35,
+      "rule_id": "R7",
+      "category": "security_risk",
+      "description_of_truth": "run_query evaluates a caller-supplied expression with eval()"
+    },
+    "run_index": 3,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [
+      {
+        "issue": {
+          "line": 35,
+          "type": "security_risk",
+          "severity": "high",
+          "description": "The use of eval on untrusted input is unsafe.",
+          "citation": {
+            "type": "rule",
+            "reference": "R7",
+            "quote": "Code must not call eval, exec, or pickle.load on untrusted input."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "reason": "quote_not_found"
+      }
+    ],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 736,
+      "latency_ms": {
+        "analysis": 523,
+        "retrieval": 8,
+        "llm": 9705,
+        "total": 10236
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10389
+  },
+  {
+    "case_id": "notesapi-004",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 14,
+      "rule_id": "R3",
+      "category": "defect_risk",
+      "description_of_truth": "delete_note deletes store[note_id] without checking existence first"
+    },
+    "run_index": 1,
     "status": "ok",
     "error": null,
     "issues": [
       {
         "issue": {
-          "line": 4,
-          "type": "style",
-          "severity": "low",
-          "description": "Function parameters should be validated for expected types or ranges.",
+          "line": 14,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "The function `delete_note` modifies shared state by deleting a key from the `store` dictionary without checking if the key exists first.",
           "citation": {
             "type": "rule",
-            "reference": "R2",
-            "quote": "Public functions must validate that their arguments are the expected type or within the expected range before using them."
+            "reference": "R3",
+            "quote": "Any function that modifies shared state must check key existence before acting on it."
           },
           "suggested_patch": "",
           "suggested_test": ""
@@ -770,258 +1052,711 @@
     "meta": {
       "model": "code-detective",
       "backend": "local",
-      "prompt_tokens_est": 698,
+      "prompt_tokens_est": 631,
+      "latency_ms": {
+        "analysis": 515,
+        "retrieval": 8,
+        "llm": 10849,
+        "total": 11372
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 11532
+  },
+  {
+    "case_id": "notesapi-004",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 14,
+      "rule_id": "R3",
+      "category": "defect_risk",
+      "description_of_truth": "delete_note deletes store[note_id] without checking existence first"
+    },
+    "run_index": 2,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 14,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "The function `delete_note` modifies shared state by deleting a key from the `store` dictionary without checking if the key exists first.",
+          "citation": {
+            "type": "rule",
+            "reference": "R3",
+            "quote": "Any function that modifies shared state must check key existence before acting on it."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "context_line",
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 631,
+      "latency_ms": {
+        "analysis": 526,
+        "retrieval": 7,
+        "llm": 10737,
+        "total": 11270
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 11417
+  },
+  {
+    "case_id": "notesapi-004",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 14,
+      "rule_id": "R3",
+      "category": "defect_risk",
+      "description_of_truth": "delete_note deletes store[note_id] without checking existence first"
+    },
+    "run_index": 3,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 14,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "The function `delete_note` modifies shared state by deleting a key from the `store` dictionary without checking if the key exists first.",
+          "citation": {
+            "type": "rule",
+            "reference": "R3",
+            "quote": "Any function that modifies shared state must check key existence before acting on it."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "context_line",
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 631,
+      "latency_ms": {
+        "analysis": 509,
+        "retrieval": 15,
+        "llm": 10305,
+        "total": 10829
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10972
+  },
+  {
+    "case_id": "notesapi-clean-001",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 1,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [
+      {
+        "issue": {
+          "line": 31,
+          "type": "style",
+          "severity": "low",
+          "description": "Line is empty.",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "reason": "rule_not_corroborated"
+      }
+    ],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 752,
+      "latency_ms": {
+        "analysis": 503,
+        "retrieval": 7,
+        "llm": 9573,
+        "total": 10083
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10233
+  },
+  {
+    "case_id": "notesapi-clean-001",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 2,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [
+      {
+        "issue": {
+          "line": 31,
+          "type": "style",
+          "severity": "low",
+          "description": "Line is empty.",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "reason": "rule_not_corroborated"
+      }
+    ],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 752,
+      "latency_ms": {
+        "analysis": 508,
+        "retrieval": 8,
+        "llm": 9840,
+        "total": 10356
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10502
+  },
+  {
+    "case_id": "notesapi-clean-001",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 3,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [
+      {
+        "issue": {
+          "line": 31,
+          "type": "style",
+          "severity": "low",
+          "description": "Line is empty.",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "reason": "rule_not_corroborated"
+      }
+    ],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 752,
+      "latency_ms": {
+        "analysis": 502,
+        "retrieval": 10,
+        "llm": 9646,
+        "total": 10158
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10301
+  },
+  {
+    "case_id": "notesapi-clean-002",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 1,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [
+      {
+        "issue": {
+          "line": 24,
+          "type": "style",
+          "severity": "low",
+          "description": "Variable 'haystacks' is assigned but never used.",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "reason": "rule_not_corroborated"
+      }
+    ],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 817,
+      "latency_ms": {
+        "analysis": 508,
+        "retrieval": 11,
+        "llm": 10164,
+        "total": 10683
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10849
+  },
+  {
+    "case_id": "notesapi-clean-002",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 2,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [
+      {
+        "issue": {
+          "line": 24,
+          "type": "style",
+          "severity": "low",
+          "description": "Variable 'haystacks' is assigned but never used.",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "reason": "rule_not_corroborated"
+      }
+    ],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 817,
+      "latency_ms": {
+        "analysis": 512,
+        "retrieval": 8,
+        "llm": 10144,
+        "total": 10664
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10814
+  },
+  {
+    "case_id": "notesapi-clean-002",
+    "kind": "clean",
+    "expected": {
+      "has_issue": false,
+      "line": null,
+      "rule_id": null,
+      "category": null,
+      "description_of_truth": "no injected defect; change is behavior-preserving"
+    },
+    "run_index": 3,
+    "status": "no_issues",
+    "error": null,
+    "issues": [],
+    "rejected_issues": [
+      {
+        "issue": {
+          "line": 24,
+          "type": "style",
+          "severity": "low",
+          "description": "Variable 'haystacks' is assigned but never used.",
+          "citation": {
+            "type": "rule",
+            "reference": "R1",
+            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "reason": "rule_not_corroborated"
+      }
+    ],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 817,
+      "latency_ms": {
+        "analysis": 517,
+        "retrieval": 11,
+        "llm": 10196,
+        "total": 10724
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 10872
+  },
+  {
+    "case_id": "taskqueue-001",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 20,
+      "rule_id": "R4",
+      "category": "defect_risk",
+      "description_of_truth": "retry_task now uses a bare except instead of naming ValueError/RuntimeError"
+    },
+    "run_index": 1,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 20,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed.",
+          "citation": {
+            "type": "rule",
+            "reference": "R4",
+            "quote": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 522,
       "latency_ms": {
         "analysis": 511,
         "retrieval": 10,
-        "llm": 9843,
-        "total": 10364
+        "llm": 10536,
+        "total": 11057
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 10526
+    "wall_ms": 11205
   },
   {
-    "case_id": "notesapi-002",
+    "case_id": "taskqueue-001",
     "kind": "seeded",
     "expected": {
       "has_issue": true,
-      "line": 4,
-      "rule_id": "R5",
+      "line": 20,
+      "rule_id": "R4",
       "category": "defect_risk",
-      "description_of_truth": "tags=[] is a mutable default argument shared across calls"
+      "description_of_truth": "retry_task now uses a bare except instead of naming ValueError/RuntimeError"
     },
-    "run_index": 1,
-    "status": "no_issues",
+    "run_index": 2,
+    "status": "ok",
     "error": null,
-    "issues": [],
+    "issues": [
+      {
+        "issue": {
+          "line": 20,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed.",
+          "citation": {
+            "type": "rule",
+            "reference": "R4",
+            "quote": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
     "rejected_issues": [],
     "meta": {
       "model": "code-detective",
       "backend": "local",
-      "prompt_tokens_est": 713,
+      "prompt_tokens_est": 522,
       "latency_ms": {
-        "analysis": 569,
+        "analysis": 501,
+        "retrieval": 6,
+        "llm": 10580,
+        "total": 11087
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 11238
+  },
+  {
+    "case_id": "taskqueue-001",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 20,
+      "rule_id": "R4",
+      "category": "defect_risk",
+      "description_of_truth": "retry_task now uses a bare except instead of naming ValueError/RuntimeError"
+    },
+    "run_index": 3,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 20,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed.",
+          "citation": {
+            "type": "rule",
+            "reference": "R4",
+            "quote": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 522,
+      "latency_ms": {
+        "analysis": 663,
+        "retrieval": 6,
+        "llm": 10461,
+        "total": 11130
+      },
+      "attempts": 1,
+      "reductions_applied": []
+    },
+    "wall_ms": 11290
+  },
+  {
+    "case_id": "taskqueue-002",
+    "kind": "seeded",
+    "expected": {
+      "has_issue": true,
+      "line": 27,
+      "rule_id": "R6",
+      "category": "defect_risk",
+      "description_of_truth": "process_batch loops range(10) instead of a bound derived from batch_size and queue length, indexing past the queue when it has fewer than 10 items"
+    },
+    "run_index": 1,
+    "status": "ok",
+    "error": null,
+    "issues": [
+      {
+        "issue": {
+          "line": 27,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "The loop bound is hardcoded and does not derive from the sequence's length.",
+          "citation": {
+            "type": "rule",
+            "reference": "R6",
+            "quote": "A loop that walks a sequence must derive its bound from that sequence's length, not from a hardcoded literal."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
+    "rejected_issues": [],
+    "meta": {
+      "model": "code-detective",
+      "backend": "local",
+      "prompt_tokens_est": 509,
+      "latency_ms": {
+        "analysis": 658,
         "retrieval": 12,
-        "llm": 3404,
-        "total": 3985
+        "llm": 9063,
+        "total": 9733
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 4141
+    "wall_ms": 9936
   },
   {
-    "case_id": "notesapi-002",
+    "case_id": "taskqueue-002",
     "kind": "seeded",
     "expected": {
       "has_issue": true,
-      "line": 4,
-      "rule_id": "R5",
+      "line": 27,
+      "rule_id": "R6",
       "category": "defect_risk",
-      "description_of_truth": "tags=[] is a mutable default argument shared across calls"
+      "description_of_truth": "process_batch loops range(10) instead of a bound derived from batch_size and queue length, indexing past the queue when it has fewer than 10 items"
     },
     "run_index": 2,
-    "status": "no_issues",
+    "status": "ok",
     "error": null,
-    "issues": [],
+    "issues": [
+      {
+        "issue": {
+          "line": 27,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "The loop bound is hardcoded and does not derive from the sequence's length.",
+          "citation": {
+            "type": "rule",
+            "reference": "R6",
+            "quote": "A loop that walks a sequence must derive its bound from that sequence's length, not from a hardcoded literal."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
     "rejected_issues": [],
     "meta": {
       "model": "code-detective",
       "backend": "local",
-      "prompt_tokens_est": 713,
+      "prompt_tokens_est": 509,
       "latency_ms": {
-        "analysis": 561,
+        "analysis": 548,
         "retrieval": 9,
-        "llm": 3262,
-        "total": 3832
+        "llm": 8428,
+        "total": 8985
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 3991
+    "wall_ms": 9146
   },
   {
-    "case_id": "notesapi-002",
+    "case_id": "taskqueue-002",
     "kind": "seeded",
     "expected": {
       "has_issue": true,
-      "line": 4,
-      "rule_id": "R5",
+      "line": 27,
+      "rule_id": "R6",
       "category": "defect_risk",
-      "description_of_truth": "tags=[] is a mutable default argument shared across calls"
+      "description_of_truth": "process_batch loops range(10) instead of a bound derived from batch_size and queue length, indexing past the queue when it has fewer than 10 items"
     },
     "run_index": 3,
-    "status": "no_issues",
+    "status": "ok",
     "error": null,
-    "issues": [],
+    "issues": [
+      {
+        "issue": {
+          "line": 27,
+          "type": "rule_violation",
+          "severity": "high",
+          "description": "The loop bound is hardcoded and does not derive from the sequence's length.",
+          "citation": {
+            "type": "rule",
+            "reference": "R6",
+            "quote": "A loop that walks a sequence must derive its bound from that sequence's length, not from a hardcoded literal."
+          },
+          "suggested_patch": "",
+          "suggested_test": ""
+        },
+        "flags": [
+          "patch_unverified",
+          "test_unverified"
+        ]
+      }
+    ],
     "rejected_issues": [],
     "meta": {
       "model": "code-detective",
       "backend": "local",
-      "prompt_tokens_est": 713,
-      "latency_ms": {
-        "analysis": 497,
-        "retrieval": 7,
-        "llm": 3299,
-        "total": 3803
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 3955
-  },
-  {
-    "case_id": "notesapi-003",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 35,
-      "rule_id": "R7",
-      "category": "security_risk",
-      "description_of_truth": "run_query evaluates a caller-supplied expression with eval()"
-    },
-    "run_index": 1,
-    "status": "no_issues",
-    "error": null,
-    "issues": [],
-    "rejected_issues": [
-      {
-        "issue": {
-          "line": 35,
-          "type": "security_risk",
-          "severity": "high",
-          "description": "The use of eval on untrusted input is unsafe.",
-          "citation": {
-            "type": "rule",
-            "reference": "R7",
-            "quote": "Code must not call eval, exec, or pickle.load on untrusted input."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "reason": "quote_not_found"
-      }
-    ],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 736,
-      "latency_ms": {
-        "analysis": 505,
-        "retrieval": 8,
-        "llm": 9999,
-        "total": 10512
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 10666
-  },
-  {
-    "case_id": "notesapi-003",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 35,
-      "rule_id": "R7",
-      "category": "security_risk",
-      "description_of_truth": "run_query evaluates a caller-supplied expression with eval()"
-    },
-    "run_index": 2,
-    "status": "no_issues",
-    "error": null,
-    "issues": [],
-    "rejected_issues": [
-      {
-        "issue": {
-          "line": 35,
-          "type": "security_risk",
-          "severity": "high",
-          "description": "The use of eval on untrusted input is unsafe.",
-          "citation": {
-            "type": "rule",
-            "reference": "R7",
-            "quote": "Code must not call eval, exec, or pickle.load on untrusted input."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "reason": "quote_not_found"
-      }
-    ],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 736,
-      "latency_ms": {
-        "analysis": 532,
-        "retrieval": 11,
-        "llm": 9705,
-        "total": 10248
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 10445
-  },
-  {
-    "case_id": "notesapi-003",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 35,
-      "rule_id": "R7",
-      "category": "security_risk",
-      "description_of_truth": "run_query evaluates a caller-supplied expression with eval()"
-    },
-    "run_index": 3,
-    "status": "no_issues",
-    "error": null,
-    "issues": [],
-    "rejected_issues": [
-      {
-        "issue": {
-          "line": 35,
-          "type": "security_risk",
-          "severity": "high",
-          "description": "The use of eval on untrusted input is unsafe.",
-          "citation": {
-            "type": "rule",
-            "reference": "R7",
-            "quote": "Code must not call eval, exec, or pickle.load on untrusted input."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "reason": "quote_not_found"
-      }
-    ],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 736,
+      "prompt_tokens_est": 509,
       "latency_ms": {
         "analysis": 528,
-        "retrieval": 8,
-        "llm": 9564,
-        "total": 10100
+        "retrieval": 7,
+        "llm": 8452,
+        "total": 8987
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 10298
+    "wall_ms": 9141
   },
   {
-    "case_id": "notesapi-004",
+    "case_id": "taskqueue-003",
     "kind": "seeded",
     "expected": {
       "has_issue": true,
-      "line": 14,
-      "rule_id": "R3",
+      "line": 33,
+      "rule_id": "R8",
       "category": "defect_risk",
-      "description_of_truth": "delete_note deletes store[note_id] without checking existence first"
+      "description_of_truth": "save_state opens the file manually and closes it, leaking the descriptor if write() raises"
     },
     "run_index": 1,
     "status": "ok",
@@ -1029,20 +1764,19 @@
     "issues": [
       {
         "issue": {
-          "line": 14,
+          "line": 33,
           "type": "rule_violation",
           "severity": "high",
-          "description": "The function `delete_note` modifies shared state by deleting a key from the `store` dictionary without checking if the key exists first.",
+          "description": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually.",
           "citation": {
             "type": "rule",
-            "reference": "R3",
-            "quote": "Any function that modifies shared state must check key existence before acting on it."
+            "reference": "R8",
+            "quote": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually."
           },
           "suggested_patch": "",
           "suggested_test": ""
         },
         "flags": [
-          "context_line",
           "patch_unverified",
           "test_unverified"
         ]
@@ -1052,27 +1786,27 @@
     "meta": {
       "model": "code-detective",
       "backend": "local",
-      "prompt_tokens_est": 631,
+      "prompt_tokens_est": 515,
       "latency_ms": {
-        "analysis": 518,
+        "analysis": 514,
         "retrieval": 9,
-        "llm": 11483,
-        "total": 12010
+        "llm": 8852,
+        "total": 9375
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 12153
+    "wall_ms": 9540
   },
   {
-    "case_id": "notesapi-004",
+    "case_id": "taskqueue-003",
     "kind": "seeded",
     "expected": {
       "has_issue": true,
-      "line": 14,
-      "rule_id": "R3",
+      "line": 33,
+      "rule_id": "R8",
       "category": "defect_risk",
-      "description_of_truth": "delete_note deletes store[note_id] without checking existence first"
+      "description_of_truth": "save_state opens the file manually and closes it, leaking the descriptor if write() raises"
     },
     "run_index": 2,
     "status": "ok",
@@ -1080,20 +1814,19 @@
     "issues": [
       {
         "issue": {
-          "line": 14,
+          "line": 33,
           "type": "rule_violation",
           "severity": "high",
-          "description": "The function `delete_note` modifies shared state by deleting a key from the `store` dictionary without checking if the key exists first.",
+          "description": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually.",
           "citation": {
             "type": "rule",
-            "reference": "R3",
-            "quote": "Any function that modifies shared state must check key existence before acting on it."
+            "reference": "R8",
+            "quote": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually."
           },
           "suggested_patch": "",
           "suggested_test": ""
         },
         "flags": [
-          "context_line",
           "patch_unverified",
           "test_unverified"
         ]
@@ -1103,27 +1836,27 @@
     "meta": {
       "model": "code-detective",
       "backend": "local",
-      "prompt_tokens_est": 631,
+      "prompt_tokens_est": 515,
       "latency_ms": {
-        "analysis": 510,
+        "analysis": 530,
         "retrieval": 10,
-        "llm": 10813,
-        "total": 11333
+        "llm": 8815,
+        "total": 9355
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 11483
+    "wall_ms": 9517
   },
   {
-    "case_id": "notesapi-004",
+    "case_id": "taskqueue-003",
     "kind": "seeded",
     "expected": {
       "has_issue": true,
-      "line": 14,
-      "rule_id": "R3",
+      "line": 33,
+      "rule_id": "R8",
       "category": "defect_risk",
-      "description_of_truth": "delete_note deletes store[note_id] without checking existence first"
+      "description_of_truth": "save_state opens the file manually and closes it, leaking the descriptor if write() raises"
     },
     "run_index": 3,
     "status": "ok",
@@ -1131,20 +1864,19 @@
     "issues": [
       {
         "issue": {
-          "line": 14,
+          "line": 33,
           "type": "rule_violation",
           "severity": "high",
-          "description": "The function `delete_note` modifies shared state by deleting a key from the `store` dictionary without checking if the key exists first.",
+          "description": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually.",
           "citation": {
             "type": "rule",
-            "reference": "R3",
-            "quote": "Any function that modifies shared state must check key existence before acting on it."
+            "reference": "R8",
+            "quote": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually."
           },
           "suggested_patch": "",
           "suggested_test": ""
         },
         "flags": [
-          "context_line",
           "patch_unverified",
           "test_unverified"
         ]
@@ -1154,20 +1886,20 @@
     "meta": {
       "model": "code-detective",
       "backend": "local",
-      "prompt_tokens_est": 631,
+      "prompt_tokens_est": 515,
       "latency_ms": {
-        "analysis": 569,
-        "retrieval": 10,
-        "llm": 10819,
-        "total": 11398
+        "analysis": 542,
+        "retrieval": 7,
+        "llm": 8816,
+        "total": 9365
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 11563
+    "wall_ms": 9526
   },
   {
-    "case_id": "notesapi-clean-001",
+    "case_id": "taskqueue-clean-001",
     "kind": "clean",
     "expected": {
       "has_issue": false,
@@ -1177,47 +1909,27 @@
       "description_of_truth": "no injected defect; change is behavior-preserving"
     },
     "run_index": 1,
-    "status": "ok",
+    "status": "no_issues",
     "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 31,
-          "type": "style",
-          "severity": "low",
-          "description": "Line is empty.",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
+    "issues": [],
     "rejected_issues": [],
     "meta": {
       "model": "code-detective",
       "backend": "local",
-      "prompt_tokens_est": 752,
+      "prompt_tokens_est": 686,
       "latency_ms": {
-        "analysis": 540,
-        "retrieval": 13,
-        "llm": 9876,
-        "total": 10429
+        "analysis": 501,
+        "retrieval": 9,
+        "llm": 3477,
+        "total": 3987
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 10576
+    "wall_ms": 4152
   },
   {
-    "case_id": "notesapi-clean-001",
+    "case_id": "taskqueue-clean-001",
     "kind": "clean",
     "expected": {
       "has_issue": false,
@@ -1227,754 +1939,24 @@
       "description_of_truth": "no injected defect; change is behavior-preserving"
     },
     "run_index": 2,
-    "status": "ok",
+    "status": "no_issues",
     "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 31,
-          "type": "style",
-          "severity": "low",
-          "description": "Line is empty.",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
+    "issues": [],
     "rejected_issues": [],
     "meta": {
       "model": "code-detective",
       "backend": "local",
-      "prompt_tokens_est": 752,
-      "latency_ms": {
-        "analysis": 513,
-        "retrieval": 7,
-        "llm": 9577,
-        "total": 10097
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 10251
-  },
-  {
-    "case_id": "notesapi-clean-001",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 3,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 31,
-          "type": "style",
-          "severity": "low",
-          "description": "Line is empty.",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 752,
-      "latency_ms": {
-        "analysis": 538,
-        "retrieval": 8,
-        "llm": 9812,
-        "total": 10358
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 10508
-  },
-  {
-    "case_id": "notesapi-clean-002",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 1,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 24,
-          "type": "style",
-          "severity": "low",
-          "description": "Variable 'haystacks' is assigned but never used.",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 817,
-      "latency_ms": {
-        "analysis": 555,
-        "retrieval": 15,
-        "llm": 11461,
-        "total": 12031
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 12202
-  },
-  {
-    "case_id": "notesapi-clean-002",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 2,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 24,
-          "type": "style",
-          "severity": "low",
-          "description": "Variable 'haystacks' is assigned but never used.",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 817,
-      "latency_ms": {
-        "analysis": 524,
-        "retrieval": 7,
-        "llm": 10088,
-        "total": 10619
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 10765
-  },
-  {
-    "case_id": "notesapi-clean-002",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 3,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 24,
-          "type": "style",
-          "severity": "low",
-          "description": "Variable 'haystacks' is assigned but never used.",
-          "citation": {
-            "type": "rule",
-            "reference": "R1",
-            "quote": "Lines must stay under 100 characters, and local variables that are assigned but never used must be removed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 817,
-      "latency_ms": {
-        "analysis": 524,
-        "retrieval": 8,
-        "llm": 9903,
-        "total": 10435
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 10596
-  },
-  {
-    "case_id": "taskqueue-001",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 20,
-      "rule_id": "R4",
-      "category": "defect_risk",
-      "description_of_truth": "retry_task now uses a bare except instead of naming ValueError/RuntimeError"
-    },
-    "run_index": 1,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 20,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed.",
-          "citation": {
-            "type": "rule",
-            "reference": "R4",
-            "quote": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 522,
+      "prompt_tokens_est": 686,
       "latency_ms": {
         "analysis": 507,
-        "retrieval": 10,
-        "llm": 11409,
-        "total": 11926
+        "retrieval": 12,
+        "llm": 2939,
+        "total": 3458
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 12079
-  },
-  {
-    "case_id": "taskqueue-001",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 20,
-      "rule_id": "R4",
-      "category": "defect_risk",
-      "description_of_truth": "retry_task now uses a bare except instead of naming ValueError/RuntimeError"
-    },
-    "run_index": 2,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 20,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed.",
-          "citation": {
-            "type": "rule",
-            "reference": "R4",
-            "quote": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 522,
-      "latency_ms": {
-        "analysis": 497,
-        "retrieval": 8,
-        "llm": 10614,
-        "total": 11119
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 11273
-  },
-  {
-    "case_id": "taskqueue-001",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 20,
-      "rule_id": "R4",
-      "category": "defect_risk",
-      "description_of_truth": "retry_task now uses a bare except instead of naming ValueError/RuntimeError"
-    },
-    "run_index": 3,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 20,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed.",
-          "citation": {
-            "type": "rule",
-            "reference": "R4",
-            "quote": "Exception handlers must name the specific exception type they intend to catch. A bare except is not allowed."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 522,
-      "latency_ms": {
-        "analysis": 539,
-        "retrieval": 5,
-        "llm": 10317,
-        "total": 10861
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 11013
-  },
-  {
-    "case_id": "taskqueue-002",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 27,
-      "rule_id": "R6",
-      "category": "defect_risk",
-      "description_of_truth": "process_batch loops range(10) instead of a bound derived from batch_size and queue length, indexing past the queue when it has fewer than 10 items"
-    },
-    "run_index": 1,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 27,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "The loop bound is hardcoded and does not derive from the sequence's length.",
-          "citation": {
-            "type": "rule",
-            "reference": "R6",
-            "quote": "A loop that walks a sequence must derive its bound from that sequence's length, not from a hardcoded literal."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 509,
-      "latency_ms": {
-        "analysis": 449,
-        "retrieval": 4,
-        "llm": 10431,
-        "total": 10884
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 11015
-  },
-  {
-    "case_id": "taskqueue-002",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 27,
-      "rule_id": "R6",
-      "category": "defect_risk",
-      "description_of_truth": "process_batch loops range(10) instead of a bound derived from batch_size and queue length, indexing past the queue when it has fewer than 10 items"
-    },
-    "run_index": 2,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 27,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "The loop bound is hardcoded and does not derive from the sequence's length.",
-          "citation": {
-            "type": "rule",
-            "reference": "R6",
-            "quote": "A loop that walks a sequence must derive its bound from that sequence's length, not from a hardcoded literal."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 509,
-      "latency_ms": {
-        "analysis": 416,
-        "retrieval": 4,
-        "llm": 10990,
-        "total": 11410
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 11539
-  },
-  {
-    "case_id": "taskqueue-002",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 27,
-      "rule_id": "R6",
-      "category": "defect_risk",
-      "description_of_truth": "process_batch loops range(10) instead of a bound derived from batch_size and queue length, indexing past the queue when it has fewer than 10 items"
-    },
-    "run_index": 3,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 27,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "The loop bound is hardcoded and does not derive from the sequence's length.",
-          "citation": {
-            "type": "rule",
-            "reference": "R6",
-            "quote": "A loop that walks a sequence must derive its bound from that sequence's length, not from a hardcoded literal."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 509,
-      "latency_ms": {
-        "analysis": 447,
-        "retrieval": 5,
-        "llm": 9827,
-        "total": 10279
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 10404
-  },
-  {
-    "case_id": "taskqueue-003",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 33,
-      "rule_id": "R8",
-      "category": "defect_risk",
-      "description_of_truth": "save_state opens the file manually and closes it, leaking the descriptor if write() raises"
-    },
-    "run_index": 1,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 33,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually.",
-          "citation": {
-            "type": "rule",
-            "reference": "R8",
-            "quote": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 515,
-      "latency_ms": {
-        "analysis": 451,
-        "retrieval": 3,
-        "llm": 10608,
-        "total": 11062
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 11235
-  },
-  {
-    "case_id": "taskqueue-003",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 33,
-      "rule_id": "R8",
-      "category": "defect_risk",
-      "description_of_truth": "save_state opens the file manually and closes it, leaking the descriptor if write() raises"
-    },
-    "run_index": 2,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 33,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually.",
-          "citation": {
-            "type": "rule",
-            "reference": "R8",
-            "quote": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 515,
-      "latency_ms": {
-        "analysis": 424,
-        "retrieval": 4,
-        "llm": 11087,
-        "total": 11515
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 11642
-  },
-  {
-    "case_id": "taskqueue-003",
-    "kind": "seeded",
-    "expected": {
-      "has_issue": true,
-      "line": 33,
-      "rule_id": "R8",
-      "category": "defect_risk",
-      "description_of_truth": "save_state opens the file manually and closes it, leaking the descriptor if write() raises"
-    },
-    "run_index": 3,
-    "status": "ok",
-    "error": null,
-    "issues": [
-      {
-        "issue": {
-          "line": 33,
-          "type": "rule_violation",
-          "severity": "high",
-          "description": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually.",
-          "citation": {
-            "type": "rule",
-            "reference": "R8",
-            "quote": "Files and other closable resources must be opened with a `with` statement, not assigned and closed manually."
-          },
-          "suggested_patch": "",
-          "suggested_test": ""
-        },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
-      }
-    ],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 515,
-      "latency_ms": {
-        "analysis": 426,
-        "retrieval": 4,
-        "llm": 10964,
-        "total": 11394
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 11519
-  },
-  {
-    "case_id": "taskqueue-clean-001",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 1,
-    "status": "no_issues",
-    "error": null,
-    "issues": [],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 686,
-      "latency_ms": {
-        "analysis": 424,
-        "retrieval": 4,
-        "llm": 3893,
-        "total": 4321
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 4448
-  },
-  {
-    "case_id": "taskqueue-clean-001",
-    "kind": "clean",
-    "expected": {
-      "has_issue": false,
-      "line": null,
-      "rule_id": null,
-      "category": null,
-      "description_of_truth": "no injected defect; change is behavior-preserving"
-    },
-    "run_index": 2,
-    "status": "no_issues",
-    "error": null,
-    "issues": [],
-    "rejected_issues": [],
-    "meta": {
-      "model": "code-detective",
-      "backend": "local",
-      "prompt_tokens_est": 686,
-      "latency_ms": {
-        "analysis": 439,
-        "retrieval": 4,
-        "llm": 3498,
-        "total": 3941
-      },
-      "attempts": 1,
-      "reductions_applied": []
-    },
-    "wall_ms": 4074
+    "wall_ms": 3621
   },
   {
     "case_id": "taskqueue-clean-001",
@@ -1996,15 +1978,15 @@
       "backend": "local",
       "prompt_tokens_est": 686,
       "latency_ms": {
-        "analysis": 440,
-        "retrieval": 4,
-        "llm": 3213,
-        "total": 3657
+        "analysis": 502,
+        "retrieval": 9,
+        "llm": 3012,
+        "total": 3523
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 3803
+    "wall_ms": 3687
   },
   {
     "case_id": "taskqueue-clean-002",
@@ -2017,9 +1999,10 @@
       "description_of_truth": "no injected defect; change is behavior-preserving"
     },
     "run_index": 1,
-    "status": "ok",
+    "status": "no_issues",
     "error": null,
-    "issues": [
+    "issues": [],
+    "rejected_issues": [
       {
         "issue": {
           "line": 9,
@@ -2034,27 +2017,23 @@
           "suggested_patch": "",
           "suggested_test": ""
         },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
+        "reason": "rule_not_corroborated"
       }
     ],
-    "rejected_issues": [],
     "meta": {
       "model": "code-detective",
       "backend": "local",
       "prompt_tokens_est": 705,
       "latency_ms": {
-        "analysis": 582,
-        "retrieval": 7,
-        "llm": 11366,
-        "total": 11955
+        "analysis": 536,
+        "retrieval": 9,
+        "llm": 9786,
+        "total": 10331
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 12161
+    "wall_ms": 10501
   },
   {
     "case_id": "taskqueue-clean-002",
@@ -2067,9 +2046,10 @@
       "description_of_truth": "no injected defect; change is behavior-preserving"
     },
     "run_index": 2,
-    "status": "ok",
+    "status": "no_issues",
     "error": null,
-    "issues": [
+    "issues": [],
+    "rejected_issues": [
       {
         "issue": {
           "line": 9,
@@ -2084,27 +2064,23 @@
           "suggested_patch": "",
           "suggested_test": ""
         },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
+        "reason": "rule_not_corroborated"
       }
     ],
-    "rejected_issues": [],
     "meta": {
       "model": "code-detective",
       "backend": "local",
       "prompt_tokens_est": 705,
       "latency_ms": {
-        "analysis": 431,
-        "retrieval": 5,
-        "llm": 11024,
-        "total": 11460
+        "analysis": 501,
+        "retrieval": 9,
+        "llm": 9198,
+        "total": 9708
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 11584
+    "wall_ms": 9881
   },
   {
     "case_id": "taskqueue-clean-002",
@@ -2117,9 +2093,10 @@
       "description_of_truth": "no injected defect; change is behavior-preserving"
     },
     "run_index": 3,
-    "status": "ok",
+    "status": "no_issues",
     "error": null,
-    "issues": [
+    "issues": [],
+    "rejected_issues": [
       {
         "issue": {
           "line": 9,
@@ -2134,26 +2111,22 @@
           "suggested_patch": "",
           "suggested_test": ""
         },
-        "flags": [
-          "patch_unverified",
-          "test_unverified"
-        ]
+        "reason": "rule_not_corroborated"
       }
     ],
-    "rejected_issues": [],
     "meta": {
       "model": "code-detective",
       "backend": "local",
       "prompt_tokens_est": 705,
       "latency_ms": {
-        "analysis": 438,
-        "retrieval": 6,
-        "llm": 11621,
-        "total": 12065
+        "analysis": 517,
+        "retrieval": 9,
+        "llm": 9101,
+        "total": 9627
       },
       "attempts": 1,
       "reductions_applied": []
     },
-    "wall_ms": 12193
+    "wall_ms": 9786
   }
 ]

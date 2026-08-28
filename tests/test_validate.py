@@ -140,3 +140,47 @@ def test_r1_citation_with_a_real_matching_finding_is_accepted():
     )
     assert rejected == []
     assert len(validated) == 1
+
+
+def test_quote_truncated_with_added_period_still_matches():
+    # Reproduces a real eval false negative: R7's text continues "...input,
+    # and must not invoke..." but the model quoted "...input." (added its own
+    # period instead of copying the comma). The claim is still correct and
+    # should survive; only a genuinely fabricated quote should be rejected.
+    file_diff = _flaskcart_001_diff()
+    retrieved = [RuleMatch(rule_id="R7", match_reason="tag:unsafe-call", score=1)]
+    issue = LLMIssue(
+        line=20,
+        type="security_risk",
+        severity="high",
+        description="eval on untrusted input",
+        citation=Citation(
+            type="rule",
+            reference="R7",
+            quote="Code must not call eval, exec, or pickle.load on untrusted input.",
+        ),
+    )
+    real_finding = Finding(line=20, col=1, tool="bandit", code="B307", message="eval", severity="medium", in_diff=True)
+    validated, rejected = validate_all(
+        [issue], file_diff, retrieved, RULEBOOK, precedents=[], repo_slug="flaskcart", findings_in_diff=[real_finding]
+    )
+    assert rejected == []
+    assert len(validated) == 1
+
+
+def test_genuinely_fabricated_quote_with_trailing_period_still_rejected():
+    file_diff = _flaskcart_001_diff()
+    retrieved = [RuleMatch(rule_id="R7", match_reason="tag:unsafe-call", score=1)]
+    issue = LLMIssue(
+        line=20,
+        type="security_risk",
+        severity="high",
+        description="fabricated",
+        citation=Citation(type="rule", reference="R7", quote="This sentence is entirely made up."),
+    )
+    real_finding = Finding(line=20, col=1, tool="bandit", code="B307", message="eval", severity="medium", in_diff=True)
+    result = validate_issue(
+        issue, file_diff, retrieved_rules=retrieved, rulebook=RULEBOOK, precedents=[], repo_slug="flaskcart",
+        findings_in_diff=[real_finding],
+    )
+    assert result.reason == "quote_not_found"

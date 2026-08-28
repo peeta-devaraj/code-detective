@@ -8,7 +8,7 @@
   },
   "expected": {
     "has_issue": true,
-    "line": 7,
+    "line": 4,
     "rule_id": "R2",
     "category": "defect_risk",
     "description_of_truth": "create_note no longer validates that title is a non-empty string"
