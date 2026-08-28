@@ -108,8 +108,9 @@ def _file_diff_from_patched_file(
         change_type = "modified"
 
     enclosing = None
-    if added:
-        enclosing = find_enclosing_symbol(after_code, min(added))
+    anchor_line = min(added) if added else (min(context) if context else None)
+    if anchor_line is not None:
+        enclosing = find_enclosing_symbol(after_code, anchor_line)
 
     hunk_header = None
     if len(patched_file):
