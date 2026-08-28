@@ -1,0 +1,17 @@
+{
+  "issues": [
+    {
+      "line": 20,
+      "type": "rule_violation",
+      "severity": "high",
+      "description": "Function modifies shared state without checking key existence.",
+      "citation": {
+        "type": "rule",
+        "reference": "R3",
+        "quote": "Any function that modifies shared state must check key existence before acting on it."
+      },
+      "suggested_patch": "",
+      "suggested_test": ""
+    }
+  ]
+}
