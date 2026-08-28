@@ -69,6 +69,12 @@ Same thing in the UI: click "Local Repo", paste a path, "Check path" to
 validate it first, then "Review this". Defaults to reviewing your
 **uncommitted working-tree changes** against `HEAD`.
 
+For a ready-made demo of this path, `../custom-demo-repos/` has 3 realistic,
+self-authored, multi-file projects (a warehouse inventory service, an auth
+gateway, and a batch ETL pipeline) with 17 verified cases across every rule
+in the rulebook -- see `../custom-demo-repos/DEMO_CASES.md` for exact
+base/head SHAs to paste into the "Local Repo" panel.
+
 This deliberately only accepts a local filesystem path -- never a git URL to
 clone, never an uploaded archive -- so it doesn't introduce a new
 remote-fetch or untrusted-archive attack surface; see `RAI_CHECKLIST.md` and

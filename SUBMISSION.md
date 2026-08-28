@@ -37,6 +37,15 @@ injection), each run 3x. Precision, recall, clean-case false positive rate,
 citation validity rate, schema success rate, and latency p50/p95 are all
 measured, not estimated.
 
+## Local Repo demo material
+
+`../custom-demo-repos/` has 3 realistic, self-authored, multi-file projects
+(warehouse inventory, auth gateway, batch ETL) with 17 cases across every
+rule in the rulebook, each verified live against the running pipeline --
+see `../custom-demo-repos/DEMO_CASES.md`. Use these instead of the tiny
+locked demo repos when a judge wants to see the tool work on something that
+looks like a real codebase, not a toy.
+
 ## Demo runbook
 
 See `CLAUDE_CODE_CONTEXT.md` section 18 for the full 3-minute script. Short
