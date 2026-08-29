@@ -8,81 +8,111 @@
 </head>
 <body>
 <div id="app">
-  <header id="topbar">
-    <div class="brand">
-      <div class="brand-icon">&#128269;</div>
-      <h1>Code Detective</h1>
-      <span id="backend-badge" class="badge badge-neutral">checking backend&hellip;</span>
-    </div>
-    <div class="controls">
-      <select id="repo-select" class="select"></select>
-      <select id="case-select" class="select"></select>
-      <button id="run-case-btn" class="btn btn-primary">Run case</button>
-      <button id="replay-btn" class="btn btn-secondary" style="display:none">Replay fixed diff</button>
-      <button id="challenge-btn" class="btn btn-amber">Judge Challenge Mode</button>
-      <button id="localrepo-btn" class="btn btn-blue">Local Repo</button>
-    </div>
-  </header>
+  <div id="shell">
+    <aside id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">&#128269;</div>
+        <div class="brand-text">
+          <h1>Code Detective</h1>
+          <span id="backend-badge" class="badge badge-neutral">checking backend&hellip;</span>
+        </div>
+      </div>
 
-  <div id="challenge-panel" class="panel hidden">
-    <p class="panel-hint">Paste a unified diff, or just type/paste a Python snippet.</p>
-    <textarea id="challenge-input" rows="6" placeholder="def delete_item(cart, key):&#10;    del cart[key]&#10;    return True"></textarea>
-    <div class="panel-row" style="margin-top:8px">
-      <button id="challenge-run-btn" class="btn btn-primary">Review this</button>
-      <button id="challenge-close-btn" class="btn btn-secondary">Close</button>
-    </div>
+      <nav class="mode-tabs">
+        <button class="mode-tab active teal" data-mode="seeded">
+          <span class="mode-tab-icon">&#128203;</span>Seeded Case
+        </button>
+        <button class="mode-tab amber" data-mode="pasted">
+          <span class="mode-tab-icon">&#9889;</span>Judge Challenge Mode
+        </button>
+        <button class="mode-tab blue" data-mode="custom">
+          <span class="mode-tab-icon">&#128193;</span>Local Repo
+        </button>
+      </nav>
+
+      <div id="mode-seeded" class="mode-panel">
+        <label class="field-label">Repo</label>
+        <select id="repo-select" class="select full"></select>
+        <label class="field-label">Case</label>
+        <select id="case-select" class="select full"></select>
+        <button id="run-case-btn" class="btn btn-primary full">Run case</button>
+        <button id="replay-btn" class="btn btn-secondary full" style="display:none">Replay fixed diff</button>
+      </div>
+
+      <div id="mode-pasted" class="mode-panel hidden">
+        <p class="panel-hint">Paste a unified diff, or just type/paste a Python snippet.</p>
+        <textarea id="challenge-input" rows="10" placeholder="def delete_item(cart, key):&#10;    del cart[key]&#10;    return True"></textarea>
+        <button id="challenge-run-btn" class="btn btn-primary full">Review this</button>
+      </div>
+
+      <div id="mode-custom" class="mode-panel hidden">
+        <p class="panel-hint">Point this at a real git repo already cloned on this machine. Not a URL, not an upload -- a local path. Reviews the working-tree diff (uncommitted changes) against a base ref by default.</p>
+        <label class="field-label">Repo path</label>
+        <div class="path-row">
+          <input id="localrepo-path" type="text" placeholder="C:\path\to\your\repo" class="text-input mono" />
+          <button id="localrepo-browse-btn" class="btn btn-secondary" type="button" title="Pick a folder">&#128193; Browse</button>
+        </div>
+        <button id="localrepo-check-btn" class="btn btn-secondary full">Check path</button>
+        <label class="field-label">Base ref</label>
+        <input id="localrepo-base-ref" type="text" placeholder="default: HEAD" class="text-input mono full" />
+        <label class="field-label">Head ref</label>
+        <input id="localrepo-head-ref" type="text" placeholder="default: working tree" class="text-input mono full" />
+        <button id="localrepo-run-btn" class="btn btn-primary full">Review this</button>
+        <div id="localrepo-status" class="panel-hint" style="margin-top:8px;margin-bottom:0"></div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <div id="summary-bar">
+        <div class="score-ring-wrap">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <circle class="score-ring-track" cx="32" cy="32" r="27"></circle>
+            <circle id="score-ring-value" class="score-ring-value" cx="32" cy="32" r="27"></circle>
+          </svg>
+          <div id="score-ring-label" class="score-ring-label">--</div>
+        </div>
+        <div>
+          <div id="summary-title" class="summary-title">Review Complete</div>
+          <div id="summary-scoreline" class="summary-scoreline"></div>
+          <div id="summary-sub" class="summary-sub"></div>
+        </div>
+        <div class="stat-tiles">
+          <div class="stat-tile critical"><div id="stat-critical" class="stat-num">0</div><div class="stat-label">Critical</div></div>
+          <div class="stat-tile warnings"><div id="stat-warnings" class="stat-num">0</div><div class="stat-label">Warnings</div></div>
+          <div class="stat-tile suggestions"><div id="stat-suggestions" class="stat-num">0</div><div class="stat-label">Suggestions</div></div>
+        </div>
+      </div>
+
+      <div id="pipeline-stepper" class="pipeline-stepper hidden"></div>
+
+      <div id="board">
+        <section id="evidence-col" class="col col-evidence">
+          <h2 class="col-title">Evidence</h2>
+          <div id="evidence-list"></div>
+        </section>
+
+        <section id="diff-col" class="col">
+          <h2 class="col-title">The Diff</h2>
+          <div id="diff-content"></div>
+        </section>
+
+        <section id="case-col" class="col col-case">
+          <h2 class="col-title">The Case</h2>
+          <div id="case-list"></div>
+        </section>
+
+        <svg id="connector-overlay" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg>
+      </div>
+    </main>
   </div>
 
-  <div id="localrepo-panel" class="panel hidden">
-    <p class="panel-hint">Point this at a real git repo already cloned on this machine. Not a URL, not an upload -- a local path. Reviews the working-tree diff (uncommitted changes) against a base ref by default.</p>
-    <div class="panel-row">
-      <input id="localrepo-path" type="text" placeholder="C:\path\to\your\repo" class="text-input mono" style="flex:1;min-width:280px" />
-      <button id="localrepo-check-btn" class="btn btn-secondary">Check path</button>
-      <input id="localrepo-base-ref" type="text" placeholder="base ref (default HEAD)" class="text-input mono" style="width:200px" />
-      <input id="localrepo-head-ref" type="text" placeholder="head ref (default: working tree)" class="text-input mono" style="width:220px" />
-      <button id="localrepo-run-btn" class="btn btn-primary">Review this</button>
-      <button id="localrepo-close-btn" class="btn btn-secondary">Close</button>
-    </div>
-    <div id="localrepo-status" class="panel-hint" style="margin-top:8px;margin-bottom:0"></div>
-  </div>
-
-  <div id="summary-bar">
-    <div class="score-ring-wrap">
-      <svg width="64" height="64" viewBox="0 0 64 64">
-        <circle class="score-ring-track" cx="32" cy="32" r="27"></circle>
-        <circle id="score-ring-value" class="score-ring-value" cx="32" cy="32" r="27"></circle>
-      </svg>
-      <div id="score-ring-label" class="score-ring-label">--</div>
-    </div>
-    <div>
-      <div id="summary-title" class="summary-title">Review Complete</div>
-      <div id="summary-sub" class="summary-sub"></div>
-    </div>
-    <div class="stat-tiles">
-      <div class="stat-tile critical"><div id="stat-critical" class="stat-num">0</div><div class="stat-label">Critical</div></div>
-      <div class="stat-tile warnings"><div id="stat-warnings" class="stat-num">0</div><div class="stat-label">Warnings</div></div>
-      <div class="stat-tile suggestions"><div id="stat-suggestions" class="stat-num">0</div><div class="stat-label">Suggestions</div></div>
+  <div id="cmdk-overlay" class="cmdk-overlay hidden">
+    <div class="cmdk-box">
+      <input id="cmdk-input" type="text" class="cmdk-input" placeholder="Type a command or a line number&hellip;" />
+      <div id="cmdk-list" class="cmdk-list"></div>
+      <div class="cmdk-hint">Esc to close</div>
     </div>
   </div>
-
-  <main id="board">
-    <section id="evidence-col" class="col col-evidence">
-      <h2 class="col-title">Evidence</h2>
-      <div id="evidence-list"></div>
-    </section>
-
-    <section id="diff-col" class="col">
-      <h2 class="col-title">The Diff</h2>
-      <div id="diff-content"></div>
-    </section>
-
-    <section id="case-col" class="col col-case">
-      <h2 class="col-title">The Case</h2>
-      <div id="case-list"></div>
-    </section>
-
-    <svg id="connector-overlay" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg>
-  </main>
 </div>
 <script src="/app.js"></script>
 </body>

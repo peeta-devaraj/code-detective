@@ -26,6 +26,7 @@ from detective.config import (
 from detective.diffing import validate_custom_repo_path
 from detective.models import ReviewRun
 from detective.pipeline import run_review
+from detective.rulebook import load_rulebook
 
 app = FastAPI(title="Code Detective")
 store.init_db()
@@ -70,6 +71,13 @@ def health():
         "model_ready": model_ready,
         "version": "0.1.0",
     }
+
+
+@app.get("/api/rulebook")
+def get_rulebook():
+    """The fixed 8-rule rulebook (rules/rulebook.json), verbatim -- so the UI
+    can show a rule's real title/rationale/text instead of a bare rule id."""
+    return load_rulebook()
 
 
 @app.get("/api/repos")
@@ -198,6 +206,35 @@ def check_custom_repo(body: dict):
         "current_ref": current_branch,
         "has_uncommitted_changes": dirty,
     }
+
+
+@app.post("/api/custom-repo/browse")
+def browse_custom_repo():
+    """Opens a native OS folder picker on the machine running this server,
+    and returns the chosen path -- so the Local Repo field can be filled in
+    without typing a path by hand. Only meaningful (and only safe) because
+    this app is local-only by design: the browser and this server are
+    always the same machine, the same user, per the project's offline-first
+    posture (see RAI_CHECKLIST.md). A plain browser file input can never do
+    this itself -- browsers never expose a selected folder's real absolute
+    path to page JS, only its name, so the picker has to run server-side.
+    Defined as a regular (sync) function so Starlette runs it in its
+    threadpool, not on the main event loop -- the native dialog blocks
+    until the user picks something or cancels."""
+    try:
+        import tkinter as tk
+        from tkinter import filedialog
+    except ImportError:
+        raise HTTPException(status_code=501, detail="tkinter is not available on this machine's Python install")
+
+    root = tk.Tk()
+    root.withdraw()
+    root.attributes("-topmost", True)
+    try:
+        selected = filedialog.askdirectory(parent=root, title="Select a local git repo")
+    finally:
+        root.destroy()
+    return {"path": selected or None}
 
 
 @app.post("/api/review/{run_id}/replay")

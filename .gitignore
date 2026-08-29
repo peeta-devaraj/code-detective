@@ -12,3 +12,4 @@ uvicorn.log
 eval_run*.log
 ui_snapshots/
 package-lock.json
+.venv-codex/
