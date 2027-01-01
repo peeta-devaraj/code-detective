@@ -11,6 +11,22 @@ after generation** (`detective/validate.py`). An issue the model invents
 without a real, quotable source is rejected before it reaches the UI, and the
 rejection is shown, not hidden.
 
+## Measured results
+
+16 cases (9 seeded issues, 6 clean changes, 1 prompt injection), each run 3 times
+on Qwen2.5-Coder-7B running locally:
+
+| Metric | Value |
+|---|---|
+| Recall on seeded issues | 90% |
+| False positives on clean changes | 0% |
+| Generated citations that survived verification | 78.6% (33/42) |
+| Total latency, p50 / p95 | 8.9 s / 15.8 s |
+
+These are from the third run, after fixing what the first two exposed; the first
+had a 50% false positive rate on clean cases. The set is small and self-authored.
+[Full results and failure analysis](eval/RESULTS.md)
+
 ## Quickstart
 
 ```bash
@@ -32,12 +48,11 @@ py -3.11 -m venv .venv
 
 ## Repository layout
 
-See `CLAUDE_CODE_CONTEXT.md` section 5 for the intended layout; the as-built
-tree matches it. Key entry points:
+Key entry points:
 
 - `detective/pipeline.py` -- orchestrates every stage, runnable standalone.
 - `detective/validate.py` -- the citation validator, the technical core.
-- `rules/rulebook.json` -- the 8 starter rules (section 13).
+- `rules/rulebook.json` -- the 8 starter rules.
 - `repos/<slug>/` -- 3 self-authored demo repos, each with real git history
   and a `cases.json` (9 seeded issues + 6 clean changes + 1 prompt-injection
   case, spread across all 8 rules).
@@ -69,12 +84,6 @@ Same thing in the UI: click "Local Repo", paste a path, "Check path" to
 validate it first, then "Review this". Defaults to reviewing your
 **uncommitted working-tree changes** against `HEAD`.
 
-For a ready-made demo of this path, `../custom-demo-repos/` has 3 realistic,
-self-authored, multi-file projects (a warehouse inventory service, an auth
-gateway, and a batch ETL pipeline) with 17 verified cases across every rule
-in the rulebook -- see `../custom-demo-repos/DEMO_CASES.md` for exact
-base/head SHAs to paste into the "Local Repo" panel.
-
 This deliberately only accepts a local filesystem path -- never a git URL to
 clone, never an uploaded archive -- so it doesn't introduce a new
 remote-fetch or untrusted-archive attack surface; see `RAI_CHECKLIST.md` and
@@ -83,14 +92,10 @@ remote-fetch or untrusted-archive attack surface; see `RAI_CHECKLIST.md` and
 ## Non-goals
 
 Not a whole-repo auditor (reviews one diff at a time, same as the locked
-demo repos), not a chatbot, never executes analysed code, no embeddings (the
-rulebook is small and fixed; tag matching is exact and explainable). See
-`CLAUDE_CODE_CONTEXT.md` section 2 -- note the original spec's "not an
-arbitrary-repo upload tool" non-goal was deliberately relaxed for local
-paths only; see the "Reviewing a real local repo" section above and
-`DECISIONS.md` for why that's a materially different, lower-risk thing than
-what section 2 was actually guarding against (a stranger's untrusted upload
-over a network).
+demo repos), not a chatbot, never executes analysed code, and uses no embeddings
+(the rulebook is small and fixed, so tag matching is exact and explainable). See
+`DECISIONS.md` for why local paths are accepted while uploads and remote URLs
+are not.
 
 ## Key decisions
 
